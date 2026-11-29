@@ -4,249 +4,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A little apology ❤️</title>
+<title>For My Favorite Person ❤️</title>
 <style>
   * { box-sizing: border-box; }
   body {
-    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px;
+    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 18px;
     font-family: Georgia, "Times New Roman", serif; color: #672b42;
-    background: linear-gradient(135deg, #fff0f4, #f9dce7); overflow-x: hidden;
+    background: linear-gradient(135deg, #fff0f4, #f9dce7, #ffe6ef);
+    overflow-x: hidden;
   }
-  .heart {
-    position: fixed; bottom: -40px; font-size: 22px; opacity: .55;
+  .bg-heart {
+    position: fixed; bottom: -40px; font-size: 22px; opacity: .5;
     animation: float 8s linear infinite; pointer-events: none; z-index: 0;
   }
-  .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
-  .heart:nth-child(2) { left: 30%; animation-delay: 2s; font-size: 16px; }
-  .heart:nth-child(3) { left: 75%; animation-delay: 1s; font-size: 28px; }
-  .heart:nth-child(4) { left: 90%; animation-delay: 4s; }
+  .bg-heart:nth-child(1) { left: 8%; animation-delay: 0s; }
+  .bg-heart:nth-child(2) { left: 28%; animation-delay: 2s; font-size: 16px; }
+  .bg-heart:nth-child(3) { left: 74%; animation-delay: 1s; font-size: 28px; }
+  .bg-heart:nth-child(4) { left: 91%; animation-delay: 4s; }
   @keyframes float { to { transform: translateY(-115vh) rotate(25deg); opacity: 0; } }
 
   main {
-    position: relative; z-index: 1; width: min(100%, 520px); padding: 26px 22px;
-    text-align: center; background: rgba(255, 255, 255, .95);
-    border: 1px solid #f1c4d2; border-radius: 25px;
+    position: relative; z-index: 1; width: min(100%, 500px); padding: 26px 20px;
+    text-align: center; background: rgba(255, 255, 255, .96);
+    border: 1.5px solid #f1c4d2; border-radius: 26px;
     box-shadow: 0 18px 55px rgba(120, 35, 65, .16);
   }
-  h1 { font-size: clamp(23px, 6vw, 32px); margin: 0 0 8px; }
 
-  /* Cute Animated Panda Stage */
-  .panda-stage {
-    width: 230px; height: 215px; margin: 4px auto 10px;
-    display: flex; align-items: center; justify-content: center;
+  /* Progress Dots */
+  .steps { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%; background: #f1c4d2;
+    transition: all 0.3s;
   }
+  .dot.active { background: #b83e68; width: 24px; border-radius: 99px; }
+
+  .screen { display: none; animation: fadeIn 0.45s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 { font-size: clamp(22px, 6vw, 30px); margin: 0 0 8px; }
+  .sub { font-size: 14.5px; color: #8c4a63; margin-bottom: 14px; }
+
+  /* Panda Animations */
+  .panda-stage { width: 210px; height: 195px; margin: 0 auto 8px; }
   .panda-svg { width: 100%; height: 100%; overflow: visible; }
   .panda-body { animation: gentleSway 2.4s ease-in-out infinite; transform-origin: 110px 180px; }
-  .panda-happy .panda-body { animation: happyBounce 0.55s ease-in-out infinite; }
   .ear-left { animation: earWiggleL 3s ease-in-out infinite; transform-origin: 65px 55px; }
   .ear-right { animation: earWiggleR 3s ease-in-out infinite; transform-origin: 155px 55px; }
   .tear { animation: tearDrop 2s ease-in infinite; }
-  .sign { animation: signTilt 2.4s ease-in-out infinite; transform-origin: 110px 165px; }
-
-  @keyframes gentleSway {
-    0%, 100% { transform: rotate(-2deg); }
-    50% { transform: rotate(2deg); }
-  }
-  @keyframes happyBounce {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-12px) scale(1.03); }
-  }
-  @keyframes earWiggleL {
-    0%, 80%, 100% { transform: rotate(0deg); }
-    90% { transform: rotate(-10deg); }
-  }
-  @keyframes earWiggleR {
-    0%, 80%, 100% { transform: rotate(0deg); }
-    90% { transform: rotate(10deg); }
-  }
+  @keyframes gentleSway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+  @keyframes earWiggleL { 0%, 80%, 100% { transform: rotate(0deg); } 90% { transform: rotate(-10deg); } }
+  @keyframes earWiggleR { 0%, 80%, 100% { transform: rotate(0deg); } 90% { transform: rotate(10deg); } }
   @keyframes tearDrop {
     0% { opacity: 0; transform: translateY(0); }
     40% { opacity: 0.9; }
     100% { opacity: 0; transform: translateY(14px); }
   }
-  @keyframes signTilt {
-    0%, 100% { transform: rotate(2deg); }
-    50% { transform: rotate(-2deg); }
-  }
 
   .speech-bubble {
     display: inline-block; background: #fff0f5; border: 1.5px solid #f1c4d2;
-    border-radius: 18px; padding: 6px 14px; font-size: 14px;
-    font-weight: bold; color: #b83e68; margin-bottom: 12px;
+    border-radius: 18px; padding: 7px 14px; font-size: 13.5px;
+    font-weight: bold; color: #b83e68; margin-bottom: 14px;
   }
 
-  #typed { font-size: 16px; line-height: 1.65; min-height: 105px; white-space: pre-wrap; }
-  .signature { margin-top: 12px; font-style: italic; font-size: 15.5px; }
-
-  /* Interactive Options */
+  /* Buttons */
   .options {
-    margin-top: 20px; display: flex; justify-content: center; gap: 14px;
-    flex-wrap: wrap; position: relative; min-height: 52px;
+    margin-top: 16px; display: flex; justify-content: center; align-items: center;
+    gap: 12px; flex-wrap: wrap; min-height: 56px; position: relative;
   }
   button {
     padding: 12px 22px; border: 0; border-radius: 999px;
-    font-size: 15px; font-weight: bold; cursor: pointer; transition: transform 0.2s;
+    font-size: 15px; font-weight: bold; cursor: pointer; transition: all 0.22s;
   }
-  #yesBtn {
+  .primary-btn {
     background: #b83e68; color: white;
     box-shadow: 0 7px 18px rgba(184, 62, 104, .25);
   }
-  #yesBtn:hover { background: #9e2f56; transform: scale(1.06); }
-  #noBtn {
-    background: #f3d5e0; color: #672b42; position: relative;
+  .primary-btn:hover { background: #9e2f56; transform: scale(1.04); }
+  #noBtn { background: #f3d5e0; color: #672b42; position: relative; }
+
+  /* Screen 2: Treat Cards */
+  .treat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 18px;
   }
-  #response {
-    min-height: 28px; margin-top: 16px; font-size: 16.5px;
-    font-weight: bold; color: #b83e68;
+  .treat-card {
+    background: #fff6f9; border: 2px solid #f1c4d2; border-radius: 16px;
+    padding: 14px 10px; cursor: pointer; transition: all 0.2s; user-select: none;
   }
-  .note { font: 12px Arial, sans-serif; color: #a16a7e; margin-top: 12px; }
-</style>
-</head>
-<body>
-  <span class="heart">♥</span><span class="heart">♡</span>
-  <span class="heart">♥</span><span class="heart">♡</span>
-
-  <main>
-    <h1>I'm truly sorry, my love ❤️</h1>
-
-    <!-- Cute Animated Panda -->
-    <div class="panda-stage" id="pandaStage">
-      <svg class="panda-svg" viewBox="0 0 220 205" xmlns="http://www.w3.org/2000/svg">
-        <g class="panda-body">
-          <!-- Ears -->
-          <circle class="ear-left" cx="62" cy="52" r="22" fill="#2d2629"/>
-          <circle class="ear-right" cx="158" cy="52" r="22" fill="#2d2629"/>
-          <!-- Body -->
-          <ellipse cx="110" cy="155" rx="48" ry="38" fill="#ffffff" stroke="#2d2629" stroke-width="4"/>
-          <path d="M68 140 Q110 158 152 140" fill="none" stroke="#2d2629" stroke-width="14" stroke-linecap="round"/>
-          <!-- Head -->
-          <ellipse cx="110" cy="92" rx="62" ry="52" fill="#ffffff" stroke="#2d2629" stroke-width="4"/>
-          <!-- Eye Patches -->
-          <ellipse cx="83" cy="92" rx="18" ry="22" transform="rotate(-18 83 92)" fill="#2d2629"/>
-          <ellipse cx="137" cy="92" rx="18" ry="22" transform="rotate(18 137 92)" fill="#2d2629"/>
-          <!-- Eyes -->
-          <circle cx="85" cy="90" r="8" fill="#ffffff"/>
-          <circle cx="87" cy="88" r="4" fill="#2d2629"/>
-          <circle cx="135" cy="90" r="8" fill="#ffffff"/>
-          <circle cx="133" cy="88" r="4" fill="#2d2629"/>
-          <!-- Sad Eyebrows (hide when happy) -->
-          <g id="sadBrows">
-            <line x1="70" y1="68" x2="90" y2="63" stroke="#2d2629" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="150" y1="68" x2="130" y2="63" stroke="#2d2629" stroke-width="3.5" stroke-linecap="round"/>
-            <ellipse class="tear" cx="72" cy="106" rx="3.5" ry="5.5" fill="#7cd3ff"/>
-          </g>
-          <!-- Blush -->
-          <ellipse cx="67" cy="110" rx="10" ry="6" fill="#ff9eb5" opacity="0.75"/>
-          <ellipse cx="153" cy="110" rx="10" ry="6" fill="#ff9eb5" opacity="0.75"/>
-          <!-- Nose & Mouth -->
-          <ellipse cx="110" cy="107" rx="8" ry="5.5" fill="#2d2629"/>
-          <path id="pandaMouth" d="M101 122 Q110 115 119 122" fill="none" stroke="#2d2629" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Sorry Sign -->
-          <g class="sign">
-            <rect x="64" y="148" width="92" height="38" rx="10" fill="#fff0f5" stroke="#b83e68" stroke-width="3"/>
-            <text id="signText" x="110" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="14" fill="#b83e68">SO SORRY 🥺</text>
-          </g>
-          <!-- Paws holding sign -->
-          <circle cx="64" cy="167" r="12" fill="#2d2629"/>
-          <circle cx="156" cy="167" r="12" fill="#2d2629"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="speech-bubble" id="pandaBubble">"Please forgive my human... he loves you so much! 🐾"</div>
-
-    <div id="typed" aria-live="polite"></div>
-    <div class="signature">With all my love,<br>Yours ❤️</div>
-
-    <div class="options">
-      <button id="yesBtn">I forgive you 💗</button>
-      <button id="noBtn">Still angry 😤</button>
-    </div>
-
-    <div id="response" aria-live="polite"></div>
-    <div class="note">Take your time. I'm here when you're ready.</div>
-  </main>
-
-<script>
-const message = "I know my actions hurt you, and I’m truly sorry for the pain I’ve caused. Even this little panda came to beg on my behalf—I promise to keep proving how much you mean to me every single day. ❤️";
-const target = document.getElementById("typed");
-let i = 0;
-
-function typeNext() {
-  if (i < message.length) {
-    target.textContent += message.charAt(i++);
-    setTimeout(typeNext, 26);
-  }
-}
-typeNext();
-
-// Fun runaway "Still angry" button
-const noBtn = document.getElementById("noBtn");
-const pandaBubble = document.getElementById("pandaBubble");
-const funnyTexts = [
-  "Are you sure? 🥺",
-  "Panda is crying! 😭",
-  "Too slow! 😜",
-  "Ice cream treat? 🍦",
-  "Please forgive us! 🐼"
-];
-const pandaPleas = [
-  "\"Look at my puppy eyes... 🥺\"",
-  "\"Don't stay mad, please! 🐾\"",
-  "\"He promised to buy you treats! 🍫\"",
-  "\"Click the pink button instead! 💗\""
-];
-let dodgeCount = 0;
-
-function moveNoButton() {
-  const x = Math.floor(Math.random() * 140) - 70;
-  const y = Math.floor(Math.random() * 80) - 40;
-  noBtn.style.transform = `translate(${x}px, ${y}px)`;
-  noBtn.textContent = funnyTexts[dodgeCount % funnyTexts.length];
-  pandaBubble.textContent = pandaPleas[dodgeCount % pandaPleas.length];
-  dodgeCount++;
-}
-
-noBtn.addEventListener("mouseover", moveNoButton);
-noBtn.addEventListener("touchstart", (e) => {
-  e.preventDefault();
-  moveNoButton();
-});
-
-// Celebration when "I forgive you" is clicked
-document.getElementById("yesBtn").addEventListener("click", () => {
-  document.getElementById("response").textContent =
-    "Yay!! Thank you for forgiving me! ❤️ Call or text me whenever you're ready! 🥰";
-  noBtn.style.display = "none";
-
-  // Make Panda Happy!
-  document.getElementById("pandaStage").classList.add("panda-happy");
-  document.getElementById("sadBrows").style.display = "none";
-  document.getElementById("pandaMouth").setAttribute("d", "M98 116 Q110 130 122 116");
-  document.getElementById("signText").textContent = "YAY! LOVE U ❤️";
-  pandaBubble.textContent = "\"WOOHOO! Best news ever!! 🐼🎉\"";
-
-  burstHearts();
-});
-
-function burstHearts() {
-  for (let j = 0; j < 28; j++) {
-    const h = document.createElement("span");
-    h.textContent = ["❤️", "💗", "🐼", "💖", "🥰"][j % 5];
-    h.style.position = "fixed";
-    h.style.left = Math.random() * 100 + "vw";
-    h.style.bottom = "-20px";
-    h.style.fontSize = (Math.random() * 18 + 18) + "px";
-    h.style.pointerEvents = "none";
-    h.style.transition = "transform 2.5s ease-out, opacity 2.5s ease-out";
-    document.body.appendChild(h);
-    requestAnimationFrame(() => {
-      h.style.transform = `translateY(-${Math.random() * 80 + 40}vh) rotate(${Math.random() * 60 - 30}deg)`;
-      h.style.opacity = "0";
-    });
-    setTimeout(() => h.remove(), 2600);
-  }
-}
-</script>
-</body>
-</html>
+  .treat-card .emoji { font-size: 28px; display: block; margin-bottom:
+   
