@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -13,7 +13,7 @@
   .fl:nth-child(3){left:74%;animation-delay:1s;font-size:26px}
   .fl:nth-child(4){left:90%;animation-delay:4s}
   @keyframes rise{to{transform:translateY(-115vh) rotate(20deg);opacity:0}}
-  main{position:relative;z-index:1;width:min(100%,490px);padding:24px 18px;text-align:center;background:rgba(255,255,255,.96);border:1.5px solid #f3c1d3;border-radius:26px;box-shadow:0 18px 50px rgba(120,35,65,.15)}
+  main{position:relative;z-index:1;width:min(100%,490px);padding:22px 18px;text-align:center;background:rgba(255,255,255,.96);border:1.5px solid #f3c1d3;border-radius:26px;box-shadow:0 18px 50px rgba(120,35,65,.15)}
   .dots{display:flex;justify-content:center;gap:6px;margin-bottom:14px}
   .dot{width:9px;height:9px;border-radius:50%;background:#f3c1d3;transition:.3s}
   .dot.on{background:#c93b6b;width:22px;border-radius:99px}
@@ -21,24 +21,27 @@
   .pg.on{display:block}
   @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   h1{font-size:clamp(21px,6vw,27px);margin:0 0 8px}
-  .sub{font-size:14.5px;color:#8c4a63;margin-bottom:14px;line-height:1.55}
-  .gm-letter{background:#fff8fa;border:1.5px solid #f3c1d3;border-radius:18px;padding:16px;font-size:15.5px;line-height:1.7;min-height:145px;white-space:pre-wrap;margin:10px 0 16px}
-  .panda-box{width:195px;height:180px;margin:0 auto 6px}
+  .sub{font-size:14.5px;color:#8c4a63;margin-bottom:12px;line-height:1.5}
+  .gm-letter{background:#fff8fa;border:1.5px solid #f3c1d3;border-radius:18px;padding:15px;font-size:15px;line-height:1.65;min-height:135px;white-space:pre-wrap;margin:10px 0 14px}
+  .polaroid{background:#fff;padding:8px 8px 12px;border:1px solid #f3c1d3;border-radius:14px;box-shadow:0 8px 20px rgba(103,43,66,.12);margin:8px auto 12px;max-width:240px;transform:rotate(-1.5deg)}
+  .polaroid img{width:100%;height:190px;object-fit:cover;border-radius:9px;display:block}
+  .polaroid span{display:block;margin-top:7px;font-family:cursive,sans-serif;font-size:12.5px;color:#c93b6b;font-weight:bold}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 14px}
+  .gallery img{width:100%;height:88px;object-fit:cover;border-radius:10px;border:1.5px solid #f3c1d3}
+  .panda-box{width:185px;height:170px;margin:0 auto 6px}
   .panda-body{animation:sway 2.2s ease-in-out infinite;transform-origin:110px 180px}
   @keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
-  .bubble{display:inline-block;background:#fff0f5;border:1.5px solid #f3c1d3;border-radius:18px;padding:8px 14px;font-size:13.5px;font-weight:bold;color:#c93b6b;margin-bottom:14px}
-  .opts{display:grid;gap:10px;margin:14px 0}
-  .opt{background:#fff6f9;border:2px solid #f3c1d3;border-radius:15px;padding:12px 14px;font-size:14.5px;font-weight:bold;color:#5c243a;cursor:pointer;transition:.2s}
+  .bubble{display:inline-block;background:#fff0f5;border:1.5px solid #f3c1d3;border-radius:18px;padding:8px 14px;font-size:13.5px;font-weight:bold;color:#c93b6b;margin-bottom:12px}
+  .opts{display:grid;gap:9px;margin:12px 0}
+  .opt{background:#fff6f9;border:2px solid #f3c1d3;border-radius:15px;padding:11px 14px;font-size:14px;font-weight:bold;color:#5c243a;cursor:pointer;transition:.2s}
   .opt.picked{background:#ffd9e6;border-color:#c93b6b;transform:scale(1.02)}
   .btn{padding:12px 24px;border:0;border-radius:999px;font-size:15px;font-weight:bold;cursor:pointer;background:#c93b6b;color:#fff;box-shadow:0 6px 16px rgba(201,59,107,.25);margin-top:8px}
   .btn-wa{background:#25D366;box-shadow:0 6px 16px rgba(37,211,102,.3)}
   .btn-no{background:#f3d5e0;color:#5c243a;position:relative;box-shadow:none}
-  .sun{font-size:48px;display:inline-block;animation:spin 12s linear infinite;margin-bottom:4px}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .box{background:#fff6f9;border:1.5px solid #f3c1d3;border-radius:16px;padding:14px;margin:12px 0}
+  .box{background:#fff6f9;border:1.5px solid #f3c1d3;border-radius:16px;padding:13px;margin:10px 0}
   input[type=range]{width:100%;accent-color:#c93b6b;margin:8px 0}
   input[type=text]{width:100%;padding:11px 14px;border:1.5px solid #f3c1d3;border-radius:14px;font-family:inherit;font-size:14px;color:#5c243a;margin-top:8px;outline:none}
-  .summary{text-align:left;background:#fff6f9;border:1.5px dashed #c93b6b;border-radius:14px;padding:12px;font-size:13px;line-height:1.6;margin:12px 0}
+  .summary{text-align:left;background:#fff6f9;border:1.5px dashed #c93b6b;border-radius:14px;padding:11px;font-size:13px;line-height:1.55;margin:10px 0}
 </style>
 </head>
 <body>
@@ -47,10 +50,13 @@
   <main>
     <div class="dots" id="dots"></div>
 
-    <!-- PAGE 1: Pure Good Morning Message First -->
+    <!-- PAGE 1: Good Morning Message + Favorite Selfie -->
     <section class="pg on" id="p1">
-      <div class="sun">☀️</div>
-      <h1>Good Morning, My Love ❤️</h1>
+      <h1>Good Morning, My Love ☀️</h1>
+      <div class="polaroid">
+        <img src="p1.jpg" alt="Us">
+        <span>My favorite smile to wake up to ❤️</span>
+      </div>
       <div class="gm-letter" id="gmTyped"></div>
       <button class="btn" onclick="next(2)">Continue ➡️</button>
     </section>
@@ -84,10 +90,14 @@
       <button class="btn" onclick="next(3)">Start Questions ✨</button>
     </section>
 
-    <!-- PAGE 3: Question 1 (About Us) -->
+    <!-- PAGE 3: Question 1 + Roses Photo -->
     <section class="pg" id="p3">
-      <h1>Little Question #1 🐼❤️🐰</h1>
-      <p class="sub">First things first—how is your mood this morning?</p>
+      <h1>Little Question #1 🌹</h1>
+      <div class="polaroid" style="transform:rotate(1.5deg)">
+        <img src="p4.jpg" alt="Roses">
+        <span>Us & red roses 🌹❤️</span>
+      </div>
+      <p class="sub">How is your mood this morning?</p>
       <div class="opts" id="q3">
         <div class="opt" onclick="ans(3,this,'Smiling already because of this 🙂')">Smiling already because of this 🙂</div>
         <div class="opt" onclick="ans(3,this,'Still a tiny bit sleepy 😴')">Still a tiny bit sleepy 😴</div>
@@ -96,24 +106,32 @@
       <button class="btn" onclick="next(4)">Next Question ➡️</button>
     </section>
 
-    <!-- PAGE 4: Question 2 (Fun Us Question) -->
+    <!-- PAGE 4: Question 2 + Beach Waves Photo -->
     <section class="pg" id="p4">
-      <h1>Little Question #2 💭</h1>
-      <p class="sub">When we are together, what is your favorite thing about us?</p>
+      <h1>Little Question #2 🌊</h1>
+      <div class="polaroid">
+        <img src="p6.jpg" alt="Beach waves">
+        <span>Walking beside you anywhere 🌊👣</span>
+      </div>
+      <p class="sub">What is your favorite memory or thing we do together?</p>
       <div class="opts" id="q4">
+        <div class="opt" onclick="ans(4,this,'Our beach walks & waves 🌊👣')">Our beach walks & waves 🌊👣</div>
         <div class="opt" onclick="ans(4,this,'Talking endlessly about everything 🗣️')">Talking endlessly about everything 🗣️</div>
         <div class="opt" onclick="ans(4,this,'Teasing & annoying each other 😜')">Teasing & annoying each other 😜</div>
-        <div class="opt" onclick="ans(4,this,'Eating good food together 🍜🍦')">Eating good food together 🍜🍦</div>
         <div class="opt" onclick="ans(4,this,'Just being close & peaceful 🤗')">Just being close & peaceful 🤗</div>
       </div>
       <button class="btn" onclick="next(5)">Next ➡️</button>
     </section>
 
-    <!-- PAGE 5: Fun Runaway Truce Game -->
+    <!-- PAGE 5: Fun Runaway Truce Game + Shoulder Lean Photo -->
     <section class="pg" id="p5">
       <h1>Important Morning Truce ⚖️</h1>
+      <div class="polaroid" style="transform:rotate(1.5deg)">
+        <img src="p2.jpg" alt="Close">
+        <span>My safest place is right next to you 🥰</span>
+      </div>
       <p class="sub">Are we officially leaving last night's bad mood behind and starting fresh today?</p>
-      <div style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;min-height:70px;margin:14px 0">
+      <div style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;min-height:65px;margin:10px 0">
         <button class="btn" id="yesBtn" onclick="truce()">Yes, fresh start! 💗</button>
         <button class="btn btn-no" id="noBtn">No, stay grumpy 😤</button>
       </div>
@@ -131,19 +149,22 @@
       <div class="opts" id="q6" style="margin-top:6px">
         <div class="opt" onclick="ans(6,this,'Call me & talk sweetly 📞❤️')">Call me & talk sweetly 📞❤️</div>
         <div class="opt" onclick="ans(6,this,'Bring my favorite treat 🍫🍦')">Bring my favorite treat 🍫🍦</div>
-        <div class="opt" onclick="ans(6,this,'Cute date / ride together 🛵🌅')">Cute date / ride together 🛵🌅</div>
+        <div class="opt" onclick="ans(6,this,'Another cute outing together 🛵🌅')">Another cute outing together 🛵🌅</div>
       </div>
       <input type="text" id="customWish" placeholder="Or type anything else you want here... ✍️">
-      <button class="btn" onclick="next(7)">Finish & See Summary 💌</button>
+      <button class="btn" onclick="next(7)">Finish & See Our Memories 💌</button>
     </section>
 
-    <!-- PAGE 7: Final Love Note & Send Answers -->
+    <!-- PAGE 7: All 6 Photos Collage + Send Answers -->
     <section class="pg" id="p7">
-      <h1>Have the Best Day, Baby ❤️</h1>
-      <p class="sub">I love you endlessly. Tap the green button below to send all your answers straight to my WhatsApp!</p>
+      <h1>Have the Best Day, My Love ❤️</h1>
+      <div class="gallery">
+        <img src="p1.jpg" alt="1"><img src="p2.jpg" alt="2"><img src="p3.jpg" alt="3">
+        <img src="p4.jpg" alt="4"><img src="p5.jpg" alt="5"><img src="p6.jpg" alt="6">
+      </div>
       <div class="summary" id="recap"></div>
       <button class="btn btn-wa" onclick="sendAll()">Send All My Answers 💬❤️</button>
-      <button class="btn" onclick="hearts()">More Hearts 💖</button>
+      <button class="btn" onclick="hearts()">More Love 💖</button>
     </section>
   </main>
 
@@ -151,7 +172,7 @@
 // REPLACE WITH YOUR 10-DIGIT NUMBER AFTER 91 (Example: "919876543210")
 const MY_NUMBER = "91XXXXXXXXXX";
 
-const gmText = "Good morning, my love. ☀️\n\nI hated knowing you went to sleep upset last night. You mean the world to me, and waking up knowing I get to love you is my favorite part of every day.\n\nTake a deep breath, smile for me, and tap below—I have a little morning surprise waiting for you. ❤️";
+const gmText = "Good morning, my love. ☀️\n\nI hated knowing you went to sleep upset last night. You mean the world to me, and waking up knowing I get to love you is my favorite part of every day.\n\nSmile for me and tap below—I made a little surprise with some of my favorite moments of us. ❤️";
 let gi = 0;
 (function typeGM(){
   if(gi < gmText.length){
@@ -160,7 +181,7 @@ let gi = 0;
   }
 })();
 
-const a = {3:"Smiling already 🙂", 4:"Talking endlessly 🗣️", 5:"Yes, fresh start! 💗", 6:"Call me & talk sweetly 📞❤️", hugs:"500 Tight Hugs 🤗"};
+const a = {3:"Smiling already 🙂", 4:"Our beach walks & waves 🌊👣", 5:"Yes, fresh start! 💗", 6:"Call me & talk sweetly 📞❤️", hugs:"500 Tight Hugs 🤗"};
 const dotsEl = document.getElementById("dots");
 for(let i=1;i<=7;i++){
   const d=document.createElement("span");
@@ -213,7 +234,7 @@ function buildSummary(){
   if(custom) a[6]=custom;
   document.getElementById("recap").innerHTML=
     `<b>☀️ Morning Mood:</b> ${a[3]}<br>`+
-    `<b>💭 Favorite Thing:</b> ${a[4]}<br>`+
+    `<b>💭 Favorite Memory:</b> ${a[4]}<br>`+
     `<b>⚖️ Fresh Start:</b> ${a[5]}<br>`+
     `<b>🤗 Hugs Owed:</b> ${a.hugs}<br>`+
     `<b>✨ Today's Wish:</b> ${a[6]}`;
