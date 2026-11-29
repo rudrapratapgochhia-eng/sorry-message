@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,93 +5,174 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For My Favorite Person ❤️</title>
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 18px;
-    font-family: Georgia, "Times New Roman", serif; color: #672b42;
-    background: linear-gradient(135deg, #fff0f4, #f9dce7, #ffe6ef);
-    overflow-x: hidden;
-  }
-  .bg-heart {
-    position: fixed; bottom: -40px; font-size: 22px; opacity: .5;
-    animation: float 8s linear infinite; pointer-events: none; z-index: 0;
-  }
-  .bg-heart:nth-child(1) { left: 8%; animation-delay: 0s; }
-  .bg-heart:nth-child(2) { left: 28%; animation-delay: 2s; font-size: 16px; }
-  .bg-heart:nth-child(3) { left: 74%; animation-delay: 1s; font-size: 28px; }
-  .bg-heart:nth-child(4) { left: 91%; animation-delay: 4s; }
-  @keyframes float { to { transform: translateY(-115vh) rotate(25deg); opacity: 0; } }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;font-family:Georgia,serif;color:#672b42;background:linear-gradient(135deg,#fff0f4,#f9dce7);overflow-x:hidden}
+  .bg-heart{position:fixed;bottom:-40px;font-size:22px;opacity:.5;animation:float 8s linear infinite;pointer-events:none}
+  .bg-heart:nth-child(1){left:8%}
+  .bg-heart:nth-child(2){left:28%;animation-delay:2s;font-size:16px}
+  .bg-heart:nth-child(3){left:74%;animation-delay:1s;font-size:28px}
+  .bg-heart:nth-child(4){left:91%;animation-delay:4s}
+  @keyframes float{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+  main{position:relative;z-index:1;width:min(100%,500px);padding:26px 20px;text-align:center;background:rgba(255,255,255,.96);border:1.5px solid #f1c4d2;border-radius:26px;box-shadow:0 18px 55px rgba(120,35,65,.16)}
+  .steps{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
+  .dot{width:10px;height:10px;border-radius:50%;background:#f1c4d2;transition:.3s}
+  .dot.active{background:#b83e68;width:24px;border-radius:99px}
+  .screen{display:none;animation:fadeIn .4s ease}
+  .screen.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h1{font-size:clamp(22px,6vw,29px);margin:0 0 8px}
+  .sub{font-size:14.5px;color:#8c4a63;margin-bottom:14px}
+  .panda-stage{width:200px;height:185px;margin:0 auto 6px}
+  .panda-body{animation:sway 2.4s ease-in-out infinite;transform-origin:110px 180px}
+  .tear{animation:drop 2s ease-in infinite}
+  @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+  @keyframes drop{0%{opacity:0;transform:translateY(0)}40%{opacity:.9}100%{opacity:0;transform:translateY(14px)}}
+  .bubble{display:inline-block;background:#fff0f5;border:1.5px solid #f1c4d2;border-radius:18px;padding:7px 14px;font-size:13.5px;font-weight:bold;color:#b83e68;margin-bottom:12px}
+  .options{margin-top:14px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;min-height:56px}
+  button{padding:12px 22px;border:0;border-radius:999px;font-size:15px;font-weight:bold;cursor:pointer;transition:.2s}
+  .btn-main{background:#b83e68;color:#fff;box-shadow:0 7px 18px rgba(184,62,104,.25)}
+  #noBtn{background:#f3d5e0;color:#672b42;position:relative}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}
+  .card{background:#fff6f9;border:2px solid #f1c4d2;border-radius:16px;padding:14px 10px;cursor:pointer;transition:.2s}
+  .card.selected{background:#ffe0eb;border-color:#b83e68;transform:scale(1.03)}
+  .card span{display:block}
+  .emoji{font-size:28px;margin-bottom:5px}
+  .meter{background:#fff6f9;border:1.5px solid #f1c4d2;border-radius:18px;padding:16px;margin:14px 0 18px}
+  input[type=range]{width:100%;accent-color:#b83e68;margin:10px 0}
+  .polaroid{background:#fff;padding:12px 12px 14px;border:1px solid #f1c4d2;border-radius:14px;box-shadow:0 10px 25px rgba(103,43,66,.12);margin:8px auto 12px;max-width:250px;transform:rotate(-1.5deg)}
+  .art{background:linear-gradient(135deg,#ffd6e5,#ffeef4);border-radius:10px;padding:14px;font-size:40px}
+  .cap{margin-top:8px;font-family:cursive,sans-serif;font-size:13px;color:#b83e68;font-weight:bold}
+  #typed{font-size:15.5px;line-height:1.6;min-height:95px;white-space:pre-wrap}
+  .coupon{margin-top:12px;background:#fff0f5;border:1.5px dashed #b83e68;border-radius:14px;padding:10px;font-size:13.5px}
+</style>
+</head>
+<body>
+  <span class="bg-heart">♥</span><span class="bg-heart">♡</span>
+  <span class="bg-heart">♥</span><span class="bg-heart">♡</span>
+  <main>
+    <div class="steps">
+      <span class="dot active" id="dot1"></span><span class="dot" id="dot2"></span>
+      <span class="dot" id="dot3"></span><span class="dot" id="dot4"></span>
+    </div>
 
-  main {
-    position: relative; z-index: 1; width: min(100%, 500px); padding: 26px 20px;
-    text-align: center; background: rgba(255, 255, 255, .96);
-    border: 1.5px solid #f1c4d2; border-radius: 26px;
-    box-shadow: 0 18px 55px rgba(120, 35, 65, .16);
-  }
+    <section class="screen active" id="screen1">
+      <h1>I'm really sorry, my love 🥺</h1>
+      <div class="panda-stage">
+        <svg viewBox="0 0 220 205" width="100%" height="100%">
+          <g class="panda-body">
+            <circle cx="62" cy="52" r="22" fill="#2d2629"/><circle cx="158" cy="52" r="22" fill="#2d2629"/>
+            <ellipse cx="110" cy="155" rx="48" ry="38" fill="#fff" stroke="#2d2629" stroke-width="4"/>
+            <path d="M68 140Q110 158 152 140" fill="none" stroke="#2d2629" stroke-width="14" stroke-linecap="round"/>
+            <ellipse cx="110" cy="92" rx="62" ry="52" fill="#fff" stroke="#2d2629" stroke-width="4"/>
+            <ellipse cx="83" cy="92" rx="18" ry="22" transform="rotate(-18 83 92)" fill="#2d2629"/>
+            <ellipse cx="137" cy="92" rx="18" ry="22" transform="rotate(18 137 92)" fill="#2d2629"/>
+            <circle cx="85" cy="90" r="8" fill="#fff"/><circle cx="87" cy="88" r="4" fill="#2d2629"/>
+            <circle cx="135" cy="90" r="8" fill="#fff"/><circle cx="133" cy="88" r="4" fill="#2d2629"/>
+            <line x1="70" y1="68" x2="90" y2="63" stroke="#2d2629" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="150" y1="68" x2="130" y2="63" stroke="#2d2629" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse class="tear" cx="72" cy="106" rx="3.5" ry="5.5" fill="#7cd3ff"/>
+            <ellipse cx="67" cy="110" rx="10" ry="6" fill="#ff9eb5" opacity=".75"/>
+            <ellipse cx="153" cy="110" rx="10" ry="6" fill="#ff9eb5" opacity=".75"/>
+            <ellipse cx="110" cy="107" rx="8" ry="5.5" fill="#2d2629"/>
+            <path d="M101 122Q110 115 119 122" fill="none" stroke="#2d2629" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="64" y="148" width="92" height="38" rx="10" fill="#fff0f5" stroke="#b83e68" stroke-width="3"/>
+            <text x="110" y="172" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="14" fill="#b83e68">SO SORRY 🥺</text>
+            <circle cx="64" cy="167" r="12" fill="#2d2629"/><circle cx="156" cy="167" r="12" fill="#2d2629"/>
+          </g>
+        </svg>
+      </div>
+      <div class="bubble" id="pandaBubble">"Please forgive my human... he loves you so much! 🐾"</div>
+      <div class="options">
+        <button class="btn-main" id="yesBtn">I forgive you 💗</button>
+        <button id="noBtn">Still angry 😤</button>
+      </div>
+    </section>
 
-  /* Progress Dots */
-  .steps { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
-  .dot {
-    width: 10px; height: 10px; border-radius: 50%; background: #f1c4d2;
-    transition: all 0.3s;
-  }
-  .dot.active { background: #b83e68; width: 24px; border-radius: 99px; }
+    <section class="screen" id="screen2">
+      <h1>Pick Your Peace Offerings 🎁</h1>
+      <p class="sub">Tap all the treats I owe you (pick as many as you want!):</p>
+      <div class="grid">
+        <div class="card" onclick="pick(this,'Ice Cream & Chocolates 🍦🍫')"><span class="emoji">🍦🍫</span><b>Ice Cream & Chocolates</b></div>
+        <div class="card" onclick="pick(this,'Favorite Food Date 🍕🍜')"><span class="emoji">🍕🍜</span><b>Favorite Food Date</b></div>
+        <div class="card" onclick="pick(this,'Long Sunset Ride 🛵🌅')"><span class="emoji">🛵🌅</span><b>Long Sunset Ride</b></div>
+        <div class="card" onclick="pick(this,'1,000 Tight Hugs 🤗❤️')"><span class="emoji">🤗❤️</span><b>1,000 Tight Hugs</b></div>
+      </div>
+      <button class="btn-main" onclick="go(3)">Lock In My Treats ✨</button>
+    </section>
 
-  .screen { display: none; animation: fadeIn 0.45s ease; }
-  .screen.active { display: block; }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+    <section class="screen" id="screen3">
+      <h1>Quick Vibe Check 🎚️</h1>
+      <p class="sub">Slide to show how mad you still are at me:</p>
+      <div class="meter">
+        <input type="range" min="0" max="100" value="80" oninput="mood(this.value)">
+        <div id="meterText" style="font-weight:bold;color:#b83e68">Calibrating your mood... 🧐</div>
+      </div>
+      <button class="btn-main" onclick="go(4)">Read My Final Note 💌</button>
+    </section>
 
-  h1 { font-size: clamp(22px, 6vw, 30px); margin: 0 0 8px; }
-  .sub { font-size: 14.5px; color: #8c4a63; margin-bottom: 14px; }
+    <section class="screen" id="screen4">
+      <div class="polaroid">
+        <div class="art">🐼❤️🐰</div>
+        <div class="cap">Always Yours • Forever & Always</div>
+      </div>
+      <div id="typed"></div>
+      <div class="coupon" id="couponBox"></div>
+      <button class="btn-main" style="margin-top:14px" onclick="hearts()">Send Extra Hearts 💖</button>
+    </section>
+  </main>
 
-  /* Panda Animations */
-  .panda-stage { width: 210px; height: 195px; margin: 0 auto 8px; }
-  .panda-svg { width: 100%; height: 100%; overflow: visible; }
-  .panda-body { animation: gentleSway 2.4s ease-in-out infinite; transform-origin: 110px 180px; }
-  .ear-left { animation: earWiggleL 3s ease-in-out infinite; transform-origin: 65px 55px; }
-  .ear-right { animation: earWiggleR 3s ease-in-out infinite; transform-origin: 155px 55px; }
-  .tear { animation: tearDrop 2s ease-in infinite; }
-  @keyframes gentleSway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
-  @keyframes earWiggleL { 0%, 80%, 100% { transform: rotate(0deg); } 90% { transform: rotate(-10deg); } }
-  @keyframes earWiggleR { 0%, 80%, 100% { transform: rotate(0deg); } 90% { transform: rotate(10deg); } }
-  @keyframes tearDrop {
-    0% { opacity: 0; transform: translateY(0); }
-    40% { opacity: 0.9; }
-    100% { opacity: 0; transform: translateY(14px); }
-  }
+<script>
+let treats=[], scale=1, dodge=0, typed=false;
+const noBtn=document.getElementById("noBtn"), yesBtn=document.getElementById("yesBtn"), bubble=document.getElementById("pandaBubble");
+const txts=["Are you sure? 🥺","Panda is crying! 😭","Too slow! 😜","Free chocolates? 🍫","Please? 🥹"];
+const pleas=["\"Look at my puppy eyes... 🥺\"","\"The pink button is growing! 👀\"","\"He promised unlimited treats! 🍦\"","\"Tap 'I forgive you'! 💗\""];
 
-  .speech-bubble {
-    display: inline-block; background: #fff0f5; border: 1.5px solid #f1c4d2;
-    border-radius: 18px; padding: 7px 14px; font-size: 13.5px;
-    font-weight: bold; color: #b83e68; margin-bottom: 14px;
-  }
+function run(){
+  noBtn.style.transform=`translate(${Math.random()*130-65}px,${Math.random()*75-35}px)`;
+  noBtn.textContent=txts[dodge%txts.length];
+  bubble.textContent=pleas[dodge%pleas.length];
+  scale=Math.min(scale+0.08,1.45);
+  yesBtn.style.transform=`scale(${scale})`;
+  dodge++;
+}
+noBtn.addEventListener("mouseover",run);
+noBtn.addEventListener("touchstart",e=>{e.preventDefault();run();});
+yesBtn.addEventListener("click",()=>{hearts();go(2);});
 
-  /* Buttons */
-  .options {
-    margin-top: 16px; display: flex; justify-content: center; align-items: center;
-    gap: 12px; flex-wrap: wrap; min-height: 56px; position: relative;
+function pick(el,name){
+  el.classList.toggle("selected");
+  treats=treats.includes(name)?treats.filter(t=>t!==name):[...treats,name];
+}
+function mood(v){
+  document.getElementById("meterText").textContent=v>50?"Error 404: Anger not found! Converted to 1000% Love ❤️":"Aww! Anger is at 0% — Cuteness overload! 🥰";
+}
+function go(n){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.querySelectorAll(".dot").forEach(d=>d.classList.remove("active"));
+  document.getElementById("screen"+n).classList.add("active");
+  for(let d=1;d<=n;d++)document.getElementById("dot"+d).classList.add("active");
+  if(n===4)finish();
+}
+function finish(){
+  hearts();
+  document.getElementById("couponBox").innerHTML="<b>🎟️ Peace Coupon (Screenshot & Claim!):</b><br>"+(treats.length?treats.join(" • "):"All 4 Treats Unlocked! 🍦🍕🛵🤗");
+  if(!typed){
+    typed=true;
+    const msg="I know my actions hurt you, and I’m truly sorry. You deserve patience, honesty, and a love that always makes you feel safe. Thank you for smiling again—I love you so much! ❤️";
+    let i=0, el=document.getElementById("typed");
+    (function step(){if(i<msg.length){el.textContent+=msg.charAt(i++);setTimeout(step,25);}})();
   }
-  button {
-    padding: 12px 22px; border: 0; border-radius: 999px;
-    font-size: 15px; font-weight: bold; cursor: pointer; transition: all 0.22s;
+}
+function hearts(){
+  for(let j=0;j<24;j++){
+    const h=document.createElement("span");
+    h.textContent=["❤️","💗","🐼","💖","🥰"][j%5];
+    Object.assign(h.style,{position:"fixed",left:Math.random()*100+"vw",bottom:"-20px",fontSize:(Math.random()*18+18)+"px",pointerEvents:"none",zIndex:99,transition:"2.5s ease-out"});
+    document.body.appendChild(h);
+    requestAnimationFrame(()=>{h.style.transform=`translateY(-${Math.random()*80+40}vh)`;h.style.opacity="0";});
+    setTimeout(()=>h.remove(),2600);
   }
-  .primary-btn {
-    background: #b83e68; color: white;
-    box-shadow: 0 7px 18px rgba(184, 62, 104, .25);
-  }
-  .primary-btn:hover { background: #9e2f56; transform: scale(1.04); }
-  #noBtn { background: #f3d5e0; color: #672b42; position: relative; }
-
-  /* Screen 2: Treat Cards */
-  .treat-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 18px;
-  }
-  .treat-card {
-    background: #fff6f9; border: 2px solid #f1c4d2; border-radius: 16px;
-    padding: 14px 10px; cursor: pointer; transition: all 0.2s; user-select: none;
-  }
-  .treat-card .emoji { font-size: 28px; display: block; margin-bottom:
-   
+}
+</script>
+</body>
+</html>
