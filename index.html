@@ -3,170 +3,207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Favorite Person ❤️</title>
+<title>Good Morning My Love ☀️</title>
 <style>
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;font-family:Georgia,serif;color:#672b42;background:linear-gradient(135deg,#fff0f4,#f9dce7);overflow-x:hidden}
-  .bg-heart{position:fixed;bottom:-40px;font-size:22px;opacity:.5;animation:float 8s linear infinite;pointer-events:none}
-  .bg-heart:nth-child(1){left:8%}
-  .bg-heart:nth-child(2){left:28%;animation-delay:2s;font-size:16px}
-  .bg-heart:nth-child(3){left:74%;animation-delay:1s;font-size:28px}
-  .bg-heart:nth-child(4){left:91%;animation-delay:4s}
-  @keyframes float{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
-  main{position:relative;z-index:1;width:min(100%,500px);padding:26px 20px;text-align:center;background:rgba(255,255,255,.96);border:1.5px solid #f1c4d2;border-radius:26px;box-shadow:0 18px 55px rgba(120,35,65,.16)}
-  .steps{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
-  .dot{width:10px;height:10px;border-radius:50%;background:#f1c4d2;transition:.3s}
-  .dot.active{background:#b83e68;width:24px;border-radius:99px}
-  .screen{display:none;animation:fadeIn .4s ease}
-  .screen.active{display:block}
-  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  h1{font-size:clamp(22px,6vw,29px);margin:0 0 8px}
-  .sub{font-size:14.5px;color:#8c4a63;margin-bottom:14px}
-  .panda-stage{width:200px;height:185px;margin:0 auto 6px}
-  .panda-body{animation:sway 2.4s ease-in-out infinite;transform-origin:110px 180px}
-  .tear{animation:drop 2s ease-in infinite}
-  @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-  @keyframes drop{0%{opacity:0;transform:translateY(0)}40%{opacity:.9}100%{opacity:0;transform:translateY(14px)}}
-  .bubble{display:inline-block;background:#fff0f5;border:1.5px solid #f1c4d2;border-radius:18px;padding:7px 14px;font-size:13.5px;font-weight:bold;color:#b83e68;margin-bottom:12px}
-  .options{margin-top:14px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;min-height:56px}
-  button{padding:12px 22px;border:0;border-radius:999px;font-size:15px;font-weight:bold;cursor:pointer;transition:.2s}
-  .btn-main{background:#b83e68;color:#fff;box-shadow:0 7px 18px rgba(184,62,104,.25)}
-  #noBtn{background:#f3d5e0;color:#672b42;position:relative}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}
-  .card{background:#fff6f9;border:2px solid #f1c4d2;border-radius:16px;padding:14px 10px;cursor:pointer;transition:.2s}
-  .card.selected{background:#ffe0eb;border-color:#b83e68;transform:scale(1.03)}
-  .card span{display:block}
-  .emoji{font-size:28px;margin-bottom:5px}
-  .meter{background:#fff6f9;border:1.5px solid #f1c4d2;border-radius:18px;padding:16px;margin:14px 0 18px}
-  input[type=range]{width:100%;accent-color:#b83e68;margin:10px 0}
-  .polaroid{background:#fff;padding:12px 12px 14px;border:1px solid #f1c4d2;border-radius:14px;box-shadow:0 10px 25px rgba(103,43,66,.12);margin:8px auto 12px;max-width:250px;transform:rotate(-1.5deg)}
-  .art{background:linear-gradient(135deg,#ffd6e5,#ffeef4);border-radius:10px;padding:14px;font-size:40px}
-  .cap{margin-top:8px;font-family:cursive,sans-serif;font-size:13px;color:#b83e68;font-weight:bold}
-  #typed{font-size:15.5px;line-height:1.6;min-height:95px;white-space:pre-wrap}
-  .coupon{margin-top:12px;background:#fff0f5;border:1.5px dashed #b83e68;border-radius:14px;padding:10px;font-size:13.5px}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;font-family:Georgia,serif;color:#5c243a;background:linear-gradient(135deg,#fff5e6,#ffe3ec,#ffd6e5);overflow-x:hidden}
+  .float-item{position:fixed;bottom:-40px;font-size:22px;opacity:.55;animation:rise 8s linear infinite;pointer-events:none}
+  .float-item:nth-child(1){left:8%}
+  .float-item:nth-child(2){left:28%;animation-delay:2s;font-size:16px}
+  .float-item:nth-child(3){left:74%;animation-delay:1s;font-size:26px}
+  .float-item:nth-child(4){left:90%;animation-delay:4s}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(20deg);opacity:0}}
+  main{position:relative;z-index:1;width:min(100%,490px);padding:24px 18px;text-align:center;background:rgba(255,255,255,.96);border:1.5px solid #f3c1d3;border-radius:26px;box-shadow:0 18px 50px rgba(120,35,65,.15)}
+  .dots{display:flex;justify-content:center;gap:6px;margin-bottom:14px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#f3c1d3;transition:.3s}
+  .dot.on{background:#c93b6b;width:22px;border-radius:99px}
+  .pg{display:none;animation:pop .35s ease}
+  .pg.on{display:block}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h1{font-size:clamp(21px,6vw,27px);margin:0 0 8px}
+  .sub{font-size:14px;color:#8c4a63;margin-bottom:14px;line-height:1.5}
+  .opts{display:grid;gap:10px;margin:14px 0}
+  .opt{background:#fff6f9;border:2px solid #f3c1d3;border-radius:15px;padding:12px 14px;font-size:14.5px;font-weight:bold;color:#5c243a;cursor:pointer;transition:.2s}
+  .opt.picked{background:#ffd9e6;border-color:#c93b6b;transform:scale(1.02)}
+  .btn{padding:12px 24px;border:0;border-radius:999px;font-size:15px;font-weight:bold;cursor:pointer;background:#c93b6b;color:#fff;box-shadow:0 6px 16px rgba(201,59,107,.25);margin-top:8px}
+  .btn-wa{background:#25D366;box-shadow:0 6px 16px rgba(37,211,102,.3)}
+  .btn-no{background:#f3d5e0;color:#5c243a;position:relative;box-shadow:none}
+  .sun{font-size:52px;display:inline-block;animation:spin 10s linear infinite;margin-bottom:6px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .box{background:#fff6f9;border:1.5px solid #f3c1d3;border-radius:16px;padding:14px;margin:12px 0}
+  input[type=range]{width:100%;accent-color:#c93b6b;margin:8px 0}
+  input[type=text]{width:100%;padding:11px 14px;border:1.5px solid #f3c1d3;border-radius:14px;font-family:inherit;font-size:14px;color:#5c243a;margin-top:8px;outline:none}
+  .summary{text-align:left;background:#fff6f9;border:1.5px dashed #c93b6b;border-radius:14px;padding:12px;font-size:13px;line-height:1.6;margin:12px 0}
 </style>
 </head>
 <body>
-  <span class="bg-heart">♥</span><span class="bg-heart">♡</span>
-  <span class="bg-heart">♥</span><span class="bg-heart">♡</span>
+  <span class="float-item">☀️</span><span class="float-item">💗</span>
+  <span class="float-item">🌸</span><span class="float-item">❤️</span>
   <main>
-    <div class="steps">
-      <span class="dot active" id="dot1"></span><span class="dot" id="dot2"></span>
-      <span class="dot" id="dot3"></span><span class="dot" id="dot4"></span>
-    </div>
+    <div class="dots" id="dots"></div>
 
-    <section class="screen active" id="screen1">
-      <h1>I'm really sorry, my love 🥺</h1>
-      <div class="panda-stage">
-        <svg viewBox="0 0 220 205" width="100%" height="100%">
-          <g class="panda-body">
-            <circle cx="62" cy="52" r="22" fill="#2d2629"/><circle cx="158" cy="52" r="22" fill="#2d2629"/>
-            <ellipse cx="110" cy="155" rx="48" ry="38" fill="#fff" stroke="#2d2629" stroke-width="4"/>
-            <path d="M68 140Q110 158 152 140" fill="none" stroke="#2d2629" stroke-width="14" stroke-linecap="round"/>
-            <ellipse cx="110" cy="92" rx="62" ry="52" fill="#fff" stroke="#2d2629" stroke-width="4"/>
-            <ellipse cx="83" cy="92" rx="18" ry="22" transform="rotate(-18 83 92)" fill="#2d2629"/>
-            <ellipse cx="137" cy="92" rx="18" ry="22" transform="rotate(18 137 92)" fill="#2d2629"/>
-            <circle cx="85" cy="90" r="8" fill="#fff"/><circle cx="87" cy="88" r="4" fill="#2d2629"/>
-            <circle cx="135" cy="90" r="8" fill="#fff"/><circle cx="133" cy="88" r="4" fill="#2d2629"/>
-            <line x1="70" y1="68" x2="90" y2="63" stroke="#2d2629" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="150" y1="68" x2="130" y2="63" stroke="#2d2629" stroke-width="3.5" stroke-linecap="round"/>
-            <ellipse class="tear" cx="72" cy="106" rx="3.5" ry="5.5" fill="#7cd3ff"/>
-            <ellipse cx="67" cy="110" rx="10" ry="6" fill="#ff9eb5" opacity=".75"/>
-            <ellipse cx="153" cy="110" rx="10" ry="6" fill="#ff9eb5" opacity=".75"/>
-            <ellipse cx="110" cy="107" rx="8" ry="5.5" fill="#2d2629"/>
-            <path d="M101 122Q110 115 119 122" fill="none" stroke="#2d2629" stroke-width="3.5" stroke-linecap="round"/>
-            <rect x="64" y="148" width="92" height="38" rx="10" fill="#fff0f5" stroke="#b83e68" stroke-width="3"/>
-            <text x="110" y="172" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="14" fill="#b83e68">SO SORRY 🥺</text>
-            <circle cx="64" cy="167" r="12" fill="#2d2629"/><circle cx="156" cy="167" r="12" fill="#2d2629"/>
-          </g>
-        </svg>
+    <!-- PAGE 1: Good Morning Wake-Up -->
+    <section class="pg on" id="p1">
+      <div class="sun">☀️</div>
+      <h1>Good Morning, My Sleepyhead! ❤️</h1>
+      <p class="sub">I hated that you went to sleep upset last night. Today is a brand new morning, and my #1 mission is putting a smile back on your face. Ready to wake up?</p>
+      <div class="opts" id="q1">
+        <div class="opt" onclick="ans(1,this,'Still sleepy & grumpy 😴')">Still sleepy & grumpy 😴</div>
+        <div class="opt" onclick="ans(1,this,'Smiling a little bit now 🙂')">Smiling a little bit now 🙂</div>
+        <div class="opt" onclick="ans(1,this,'Wide awake & missing you 🥰')">Wide awake & missing you 🥰</div>
       </div>
-      <div class="bubble" id="pandaBubble">"Please forgive my human... he loves you so much! 🐾"</div>
-      <div class="options">
-        <button class="btn-main" id="yesBtn">I forgive you 💗</button>
-        <button id="noBtn">Still angry 😤</button>
+      <button class="btn" onclick="next(2)">Next Page ➡️</button>
+    </section>
+
+    <!-- PAGE 2: Cute Couple Quiz (Who loves more) -->
+    <section class="pg" id="p2">
+      <h1>Morning Couple Quiz 🐼❤️🐰</h1>
+      <p class="sub">Be honest... who actually loves the other person more in this relationship?</p>
+      <div class="opts" id="q2">
+        <div class="opt" onclick="ans(2,this,'Me, obviously! 💁‍♀️')">Me, obviously! 💁‍♀️</div>
+        <div class="opt" onclick="ans(2,this,'You (because you made this link) 🥺')">You (because you made this link) 🥺</div>
+        <div class="opt" onclick="ans(2,this,'Both of us equally forever ❤️')">Both of us equally forever ❤️</div>
+      </div>
+      <button class="btn" onclick="next(3)">Next Page ➡️</button>
+    </section>
+
+    <!-- PAGE 3: Rapid Fire "Us" Question -->
+    <section class="pg" id="p3">
+      <h1>Quick Question About Us 💭</h1>
+      <p class="sub">When we are together, what is your favorite thing we do?</p>
+      <div class="opts" id="q3">
+        <div class="opt" onclick="ans(3,this,'Talking for hours about everything 🗣️')">Talking for hours about everything 🗣️</div>
+        <div class="opt" onclick="ans(3,this,'Eating good food together 🍜🍦')">Eating good food together 🍜🍦</div>
+        <div class="opt" onclick="ans(3,this,'Teasing & annoying each other 😜')">Teasing & annoying each other 😜</div>
+        <div class="opt" onclick="ans(3,this,'Just sitting close in peace 🤗')">Just sitting close in peace 🤗</div>
+      </div>
+      <button class="btn" onclick="next(4)">Next Page ➡️</button>
+    </section>
+
+    <!-- PAGE 4: Morning Hugs & Kisses Meter -->
+    <section class="pg" id="p4">
+      <h1>Morning Hugs Tax 🤗</h1>
+      <p class="sub">Slide to decide how many tight hugs I owe you the next time we meet:</p>
+      <div class="box">
+        <input type="range" min="10" max="1000" step="10" value="500" oninput="hugMeter(this.value)">
+        <div id="hugTxt" style="font-weight:bold;color:#c93b6b;font-size:16px">500 Tight Hugs 🤗</div>
+      </div>
+      <button class="btn" onclick="next(5)">Next Page ➡️</button>
+    </section>
+
+    <!-- PAGE 5: Fun Runaway "Stay Mad" Game -->
+    <section class="pg" id="p5">
+      <h1>Important Morning Decision ⚖️</h1>
+      <p class="sub">Are we officially dropping last night's bad mood and starting fresh today?</p>
+      <div style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;min-height:70px;margin:14px 0">
+        <button class="btn" id="yesBtn" onclick="truce()">Yes, fresh start! 💗</button>
+        <button class="btn btn-no" id="noBtn">No, stay mad 😤</button>
       </div>
     </section>
 
-    <section class="screen" id="screen2">
-      <h1>Pick Your Peace Offerings 🎁</h1>
-      <p class="sub">Tap all the treats I owe you (pick as many as you want!):</p>
-      <div class="grid">
-        <div class="card" onclick="pick(this,'Ice Cream & Chocolates 🍦🍫')"><span class="emoji">🍦🍫</span><b>Ice Cream & Chocolates</b></div>
-        <div class="card" onclick="pick(this,'Favorite Food Date 🍕🍜')"><span class="emoji">🍕🍜</span><b>Favorite Food Date</b></div>
-        <div class="card" onclick="pick(this,'Long Sunset Ride 🛵🌅')"><span class="emoji">🛵🌅</span><b>Long Sunset Ride</b></div>
-        <div class="card" onclick="pick(this,'1,000 Tight Hugs 🤗❤️')"><span class="emoji">🤗❤️</span><b>1,000 Tight Hugs</b></div>
+    <!-- PAGE 6: Her Wish For Today -->
+    <section class="pg" id="p6">
+      <h1>Your Wish Is My Command ✨</h1>
+      <p class="sub">What can I do today to make your day extra special?</p>
+      <div class="opts" id="q6">
+        <div class="opt" onclick="ans(6,this,'Call me & talk sweetly 📞❤️')">Call me & talk sweetly 📞❤️</div>
+        <div class="opt" onclick="ans(6,this,'Bring me my favorite treat 🍫🍦')">Bring me my favorite treat 🍫🍦</div>
+        <div class="opt" onclick="ans(6,this,'Plan a cute date with me 🛵🌅')">Plan a cute date with me 🛵🌅</div>
       </div>
-      <button class="btn-main" onclick="go(3)">Lock In My Treats ✨</button>
+      <input type="text" id="customWish" placeholder="Or type anything else you want here... ✍️">
+      <button class="btn" onclick="next(7)">See Final Surprise 🎁</button>
     </section>
 
-    <section class="screen" id="screen3">
-      <h1>Quick Vibe Check 🎚️</h1>
-      <p class="sub">Slide to show how mad you still are at me:</p>
-      <div class="meter">
-        <input type="range" min="0" max="100" value="80" oninput="mood(this.value)">
-        <div id="meterText" style="font-weight:bold;color:#b83e68">Calibrating your mood... 🧐</div>
-      </div>
-      <button class="btn-main" onclick="go(4)">Read My Final Note 💌</button>
-    </section>
-
-    <section class="screen" id="screen4">
-      <div class="polaroid">
-        <div class="art">🐼❤️🐰</div>
-        <div class="cap">Always Yours • Forever & Always</div>
-      </div>
-      <div id="typed"></div>
-      <div class="coupon" id="couponBox"></div>
-      <button class="btn-main" style="margin-top:14px" onclick="hearts()">Send Extra Hearts 💖</button>
+    <!-- PAGE 7: Love Note & Send All Answers -->
+    <section class="pg" id="p7">
+      <h1>I Love You So Much ❤️</h1>
+      <p class="sub">Thank you for playing my little morning game. Here are all your answers—tap below to send them straight to me so I can spoil you today!</p>
+      <div class="summary" id="recap"></div>
+      <button class="btn btn-wa" onclick="sendAll()">Send All My Answers 💬❤️</button>
+      <button class="btn" onclick="hearts()">More Love 💖</button>
     </section>
   </main>
 
 <script>
-let treats=[], scale=1, dodge=0, typed=false;
-const noBtn=document.getElementById("noBtn"), yesBtn=document.getElementById("yesBtn"), bubble=document.getElementById("pandaBubble");
-const txts=["Are you sure? 🥺","Panda is crying! 😭","Too slow! 😜","Free chocolates? 🍫","Please? 🥹"];
-const pleas=["\"Look at my puppy eyes... 🥺\"","\"The pink button is growing! 👀\"","\"He promised unlimited treats! 🍦\"","\"Tap 'I forgive you'! 💗\""];
+// REPLACE WITH YOUR 10-DIGIT NUMBER AFTER 91 (Example: "919876543210")
+const MY_NUMBER = "91XXXXXXXXXX";
 
+const a = {1:"Smiling a little bit now 🙂", 2:"Both of us equally forever ❤️", 3:"Talking for hours 🗣️", 4:"500 Tight Hugs 🤗", 5:"Yes, fresh start! 💗", 6:"Call me & talk sweetly 📞❤️"};
+const dotsEl = document.getElementById("dots");
+for(let i=1;i<=7;i++){
+  const d=document.createElement("span");
+  d.className="dot"+(i===1?" on":"");
+  d.id="d"+i;
+  dotsEl.appendChild(d);
+}
+
+function ans(q, el, val){
+  document.querySelectorAll("#q"+q+" .opt").forEach(o=>o.classList.remove("picked"));
+  el.classList.add("picked");
+  a[q]=val;
+}
+
+function hugMeter(v){
+  a[4]=v+" Tight Hugs 🤗";
+  document.getElementById("hugTxt").textContent=a[4];
+}
+
+// Runaway button on Page 5
+const noBtn=document.getElementById("noBtn"), yesBtn=document.getElementById("yesBtn");
+const dodges=["Not allowed! 😜","Try the pink one! 💗","Too slow! 🐼","Nope, morning truce! ☀️","Nice try! 😘"];
+let dc=0, sc=1;
 function run(){
-  noBtn.style.transform=`translate(${Math.random()*130-65}px,${Math.random()*75-35}px)`;
-  noBtn.textContent=txts[dodge%txts.length];
-  bubble.textContent=pleas[dodge%pleas.length];
-  scale=Math.min(scale+0.08,1.45);
-  yesBtn.style.transform=`scale(${scale})`;
-  dodge++;
+  noBtn.style.transform=`translate(${Math.random()*130-65}px,${Math.random()*70-35}px)`;
+  noBtn.textContent=dodges[dc%dodges.length];
+  sc=Math.min(sc+0.1,1.45);
+  yesBtn.style.transform=`scale(${sc})`;
+  dc++;
 }
 noBtn.addEventListener("mouseover",run);
 noBtn.addEventListener("touchstart",e=>{e.preventDefault();run();});
-yesBtn.addEventListener("click",()=>{hearts();go(2);});
 
-function pick(el,name){
-  el.classList.toggle("selected");
-  treats=treats.includes(name)?treats.filter(t=>t!==name):[...treats,name];
-}
-function mood(v){
-  document.getElementById("meterText").textContent=v>50?"Error 404: Anger not found! Converted to 1000% Love ❤️":"Aww! Anger is at 0% — Cuteness overload! 🥰";
-}
-function go(n){
-  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-  document.querySelectorAll(".dot").forEach(d=>d.classList.remove("active"));
-  document.getElementById("screen"+n).classList.add("active");
-  for(let d=1;d<=n;d++)document.getElementById("dot"+d).classList.add("active");
-  if(n===4)finish();
-}
-function finish(){
+function truce(){
+  a[5]="Yes, fresh start! 💗";
   hearts();
-  document.getElementById("couponBox").innerHTML="<b>🎟️ Peace Coupon (Screenshot & Claim!):</b><br>"+(treats.length?treats.join(" • "):"All 4 Treats Unlocked! 🍦🍕🛵🤗");
-  if(!typed){
-    typed=true;
-    const msg="I know my actions hurt you, and I’m truly sorry. You deserve patience, honesty, and a love that always makes you feel safe. Thank you for smiling again—I love you so much! ❤️";
-    let i=0, el=document.getElementById("typed");
-    (function step(){if(i<msg.length){el.textContent+=msg.charAt(i++);setTimeout(step,25);}})();
-  }
+  next(6);
 }
+
+function next(n){
+  document.querySelectorAll(".pg").forEach(p=>p.classList.remove("on"));
+  document.querySelectorAll(".dot").forEach(d=>d.classList.remove("on"));
+  document.getElementById("p"+n).classList.add("on");
+  for(let i=1;i<=n;i++)document.getElementById("d"+i).classList.add("on");
+  if(n===7) buildSummary();
+}
+
+function buildSummary(){
+  hearts();
+  const custom=document.getElementById("customWish").value.trim();
+  if(custom) a[6]=custom;
+  document.getElementById("recap").innerHTML=
+    `<b>☀️ Mood:</b> ${a[1]}<br>`+
+    `<b>🐼 Who loves more:</b> ${a[2]}<br>`+
+    `<b>💭 Favorite thing:</b> ${a[3]}<br>`+
+    `<b>🤗 Hugs owed:</b> ${a[4]}<br>`+
+    `<b>⚖️ Truce:</b> ${a[5]}<br>`+
+    `<b>✨ Today's wish:</b> ${a[6]}`;
+}
+
+function sendAll(){
+  const msg=`Good Morning! ☀️ Here are my answers from your link:\n\n`+
+    `1️⃣ Morning Mood: ${a[1]}\n`+
+    `2️⃣ Who loves more: ${a[2]}\n`+
+    `3️⃣ Favorite thing about us: ${a[3]}\n`+
+    `4️⃣ Hugs you owe me: ${a[4]}\n`+
+    `5️⃣ Fresh start today: ${a[5]}\n`+
+    `6️⃣ My wish today: ${a[6]} ❤️`;
+  window.open("https://wa.me/"+MY_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
+}
+
 function hearts(){
   for(let j=0;j<24;j++){
     const h=document.createElement("span");
-    h.textContent=["❤️","💗","🐼","💖","🥰"][j%5];
+    h.textContent=["☀️","❤️","💗","🐼","🥰","🌸"][j%6];
     Object.assign(h.style,{position:"fixed",left:Math.random()*100+"vw",bottom:"-20px",fontSize:(Math.random()*18+18)+"px",pointerEvents:"none",zIndex:99,transition:"2.5s ease-out"});
     document.body.appendChild(h);
     requestAnimationFrame(()=>{h.style.transform=`translateY(-${Math.random()*80+40}vh)`;h.style.opacity="0";});
@@ -176,3 +213,5 @@ function hearts(){
 </script>
 </body>
 </html>
+
+  
