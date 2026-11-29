@@ -7,11 +7,11 @@
 <style>
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;font-family:Georgia,serif;color:#5c243a;background:linear-gradient(135deg,#fff5e6,#ffe3ec,#ffd6e5);overflow-x:hidden}
-  .float-item{position:fixed;bottom:-40px;font-size:22px;opacity:.55;animation:rise 8s linear infinite;pointer-events:none}
-  .float-item:nth-child(1){left:8%}
-  .float-item:nth-child(2){left:28%;animation-delay:2s;font-size:16px}
-  .float-item:nth-child(3){left:74%;animation-delay:1s;font-size:26px}
-  .float-item:nth-child(4){left:90%;animation-delay:4s}
+  .fl{position:fixed;bottom:-40px;font-size:22px;opacity:.55;animation:rise 8s linear infinite;pointer-events:none}
+  .fl:nth-child(1){left:8%}
+  .fl:nth-child(2){left:28%;animation-delay:2s;font-size:16px}
+  .fl:nth-child(3){left:74%;animation-delay:1s;font-size:26px}
+  .fl:nth-child(4){left:90%;animation-delay:4s}
   @keyframes rise{to{transform:translateY(-115vh) rotate(20deg);opacity:0}}
   main{position:relative;z-index:1;width:min(100%,490px);padding:24px 18px;text-align:center;background:rgba(255,255,255,.96);border:1.5px solid #f3c1d3;border-radius:26px;box-shadow:0 18px 50px rgba(120,35,65,.15)}
   .dots{display:flex;justify-content:center;gap:6px;margin-bottom:14px}
@@ -21,14 +21,19 @@
   .pg.on{display:block}
   @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   h1{font-size:clamp(21px,6vw,27px);margin:0 0 8px}
-  .sub{font-size:14px;color:#8c4a63;margin-bottom:14px;line-height:1.5}
+  .sub{font-size:14.5px;color:#8c4a63;margin-bottom:14px;line-height:1.55}
+  .gm-letter{background:#fff8fa;border:1.5px solid #f3c1d3;border-radius:18px;padding:16px;font-size:15.5px;line-height:1.7;min-height:145px;white-space:pre-wrap;margin:10px 0 16px}
+  .panda-box{width:195px;height:180px;margin:0 auto 6px}
+  .panda-body{animation:sway 2.2s ease-in-out infinite;transform-origin:110px 180px}
+  @keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+  .bubble{display:inline-block;background:#fff0f5;border:1.5px solid #f3c1d3;border-radius:18px;padding:8px 14px;font-size:13.5px;font-weight:bold;color:#c93b6b;margin-bottom:14px}
   .opts{display:grid;gap:10px;margin:14px 0}
   .opt{background:#fff6f9;border:2px solid #f3c1d3;border-radius:15px;padding:12px 14px;font-size:14.5px;font-weight:bold;color:#5c243a;cursor:pointer;transition:.2s}
   .opt.picked{background:#ffd9e6;border-color:#c93b6b;transform:scale(1.02)}
   .btn{padding:12px 24px;border:0;border-radius:999px;font-size:15px;font-weight:bold;cursor:pointer;background:#c93b6b;color:#fff;box-shadow:0 6px 16px rgba(201,59,107,.25);margin-top:8px}
   .btn-wa{background:#25D366;box-shadow:0 6px 16px rgba(37,211,102,.3)}
   .btn-no{background:#f3d5e0;color:#5c243a;position:relative;box-shadow:none}
-  .sun{font-size:52px;display:inline-block;animation:spin 10s linear infinite;margin-bottom:6px}
+  .sun{font-size:48px;display:inline-block;animation:spin 12s linear infinite;margin-bottom:4px}
   @keyframes spin{to{transform:rotate(360deg)}}
   .box{background:#fff6f9;border:1.5px solid #f3c1d3;border-radius:16px;padding:14px;margin:12px 0}
   input[type=range]{width:100%;accent-color:#c93b6b;margin:8px 0}
@@ -37,90 +42,108 @@
 </style>
 </head>
 <body>
-  <span class="float-item">☀️</span><span class="float-item">💗</span>
-  <span class="float-item">🌸</span><span class="float-item">❤️</span>
+  <span class="fl">☀️</span><span class="fl">💗</span>
+  <span class="fl">🌸</span><span class="fl">❤️</span>
   <main>
     <div class="dots" id="dots"></div>
 
-    <!-- PAGE 1: Good Morning Wake-Up -->
+    <!-- PAGE 1: Pure Good Morning Message First -->
     <section class="pg on" id="p1">
       <div class="sun">☀️</div>
-      <h1>Good Morning, My Sleepyhead! ❤️</h1>
-      <p class="sub">I hated that you went to sleep upset last night. Today is a brand new morning, and my #1 mission is putting a smile back on your face. Ready to wake up?</p>
-      <div class="opts" id="q1">
-        <div class="opt" onclick="ans(1,this,'Still sleepy & grumpy 😴')">Still sleepy & grumpy 😴</div>
-        <div class="opt" onclick="ans(1,this,'Smiling a little bit now 🙂')">Smiling a little bit now 🙂</div>
-        <div class="opt" onclick="ans(1,this,'Wide awake & missing you 🥰')">Wide awake & missing you 🥰</div>
-      </div>
-      <button class="btn" onclick="next(2)">Next Page ➡️</button>
+      <h1>Good Morning, My Love ❤️</h1>
+      <div class="gm-letter" id="gmTyped"></div>
+      <button class="btn" onclick="next(2)">Continue ➡️</button>
     </section>
 
-    <!-- PAGE 2: Cute Couple Quiz (Who loves more) -->
+    <!-- PAGE 2: Cute Panda Good Morning Message -->
     <section class="pg" id="p2">
-      <h1>Morning Couple Quiz 🐼❤️🐰</h1>
-      <p class="sub">Be honest... who actually loves the other person more in this relationship?</p>
-      <div class="opts" id="q2">
-        <div class="opt" onclick="ans(2,this,'Me, obviously! 💁‍♀️')">Me, obviously! 💁‍♀️</div>
-        <div class="opt" onclick="ans(2,this,'You (because you made this link) 🥺')">You (because you made this link) 🥺</div>
-        <div class="opt" onclick="ans(2,this,'Both of us equally forever ❤️')">Both of us equally forever ❤️</div>
+      <h1>Special Morning Delivery! 🐾</h1>
+      <div class="panda-box">
+        <svg viewBox="0 0 220 205" width="100%" height="100%">
+          <g class="panda-body">
+            <circle cx="62" cy="52" r="22" fill="#2d2629"/><circle cx="158" cy="52" r="22" fill="#2d2629"/>
+            <ellipse cx="110" cy="155" rx="48" ry="38" fill="#fff" stroke="#2d2629" stroke-width="4"/>
+            <path d="M68 140Q110 158 152 140" fill="none" stroke="#2d2629" stroke-width="14" stroke-linecap="round"/>
+            <ellipse cx="110" cy="92" rx="62" ry="52" fill="#fff" stroke="#2d2629" stroke-width="4"/>
+            <ellipse cx="83" cy="92" rx="18" ry="22" transform="rotate(-18 83 92)" fill="#2d2629"/>
+            <ellipse cx="137" cy="92" rx="18" ry="22" transform="rotate(18 137 92)" fill="#2d2629"/>
+            <circle cx="85" cy="90" r="8" fill="#fff"/><circle cx="87" cy="88" r="4" fill="#2d2629"/>
+            <circle cx="135" cy="90" r="8" fill="#fff"/><circle cx="133" cy="88" r="4" fill="#2d2629"/>
+            <ellipse cx="67" cy="110" rx="10" ry="6" fill="#ff9eb5" opacity=".8"/>
+            <ellipse cx="153" cy="110" rx="10" ry="6" fill="#ff9eb5" opacity=".8"/>
+            <ellipse cx="110" cy="107" rx="8" ry="5.5" fill="#2d2629"/>
+            <path d="M98 116Q110 128 122 116" fill="none" stroke="#2d2629" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="56" y="148" width="108" height="38" rx="10" fill="#fff5e6" stroke="#c93b6b" stroke-width="3"/>
+            <text x="110" y="172" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="12.5" fill="#c93b6b">MORNING CUTIE ☀️</text>
+            <circle cx="56" cy="167" r="12" fill="#2d2629"/><circle cx="164" cy="167" r="12" fill="#2d2629"/>
+          </g>
+        </svg>
       </div>
-      <button class="btn" onclick="next(3)">Next Page ➡️</button>
+      <div class="bubble">"Good morning sleepyhead! My human sent me to make sure you smile right now! 🐼💗"</div>
+      <p class="sub">Now that you're awake, answer a few tiny fun questions about us!</p>
+      <button class="btn" onclick="next(3)">Start Questions ✨</button>
     </section>
 
-    <!-- PAGE 3: Rapid Fire "Us" Question -->
+    <!-- PAGE 3: Question 1 (About Us) -->
     <section class="pg" id="p3">
-      <h1>Quick Question About Us 💭</h1>
-      <p class="sub">When we are together, what is your favorite thing we do?</p>
+      <h1>Little Question #1 🐼❤️🐰</h1>
+      <p class="sub">First things first—how is your mood this morning?</p>
       <div class="opts" id="q3">
-        <div class="opt" onclick="ans(3,this,'Talking for hours about everything 🗣️')">Talking for hours about everything 🗣️</div>
-        <div class="opt" onclick="ans(3,this,'Eating good food together 🍜🍦')">Eating good food together 🍜🍦</div>
-        <div class="opt" onclick="ans(3,this,'Teasing & annoying each other 😜')">Teasing & annoying each other 😜</div>
-        <div class="opt" onclick="ans(3,this,'Just sitting close in peace 🤗')">Just sitting close in peace 🤗</div>
+        <div class="opt" onclick="ans(3,this,'Smiling already because of this 🙂')">Smiling already because of this 🙂</div>
+        <div class="opt" onclick="ans(3,this,'Still a tiny bit sleepy 😴')">Still a tiny bit sleepy 😴</div>
+        <div class="opt" onclick="ans(3,this,'Missing you a lot right now 🥰')">Missing you a lot right now 🥰</div>
       </div>
-      <button class="btn" onclick="next(4)">Next Page ➡️</button>
+      <button class="btn" onclick="next(4)">Next Question ➡️</button>
     </section>
 
-    <!-- PAGE 4: Morning Hugs & Kisses Meter -->
+    <!-- PAGE 4: Question 2 (Fun Us Question) -->
     <section class="pg" id="p4">
-      <h1>Morning Hugs Tax 🤗</h1>
-      <p class="sub">Slide to decide how many tight hugs I owe you the next time we meet:</p>
-      <div class="box">
-        <input type="range" min="10" max="1000" step="10" value="500" oninput="hugMeter(this.value)">
-        <div id="hugTxt" style="font-weight:bold;color:#c93b6b;font-size:16px">500 Tight Hugs 🤗</div>
+      <h1>Little Question #2 💭</h1>
+      <p class="sub">When we are together, what is your favorite thing about us?</p>
+      <div class="opts" id="q4">
+        <div class="opt" onclick="ans(4,this,'Talking endlessly about everything 🗣️')">Talking endlessly about everything 🗣️</div>
+        <div class="opt" onclick="ans(4,this,'Teasing & annoying each other 😜')">Teasing & annoying each other 😜</div>
+        <div class="opt" onclick="ans(4,this,'Eating good food together 🍜🍦')">Eating good food together 🍜🍦</div>
+        <div class="opt" onclick="ans(4,this,'Just being close & peaceful 🤗')">Just being close & peaceful 🤗</div>
       </div>
-      <button class="btn" onclick="next(5)">Next Page ➡️</button>
+      <button class="btn" onclick="next(5)">Next ➡️</button>
     </section>
 
-    <!-- PAGE 5: Fun Runaway "Stay Mad" Game -->
+    <!-- PAGE 5: Fun Runaway Truce Game -->
     <section class="pg" id="p5">
-      <h1>Important Morning Decision ⚖️</h1>
-      <p class="sub">Are we officially dropping last night's bad mood and starting fresh today?</p>
+      <h1>Important Morning Truce ⚖️</h1>
+      <p class="sub">Are we officially leaving last night's bad mood behind and starting fresh today?</p>
       <div style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;min-height:70px;margin:14px 0">
         <button class="btn" id="yesBtn" onclick="truce()">Yes, fresh start! 💗</button>
-        <button class="btn btn-no" id="noBtn">No, stay mad 😤</button>
+        <button class="btn btn-no" id="noBtn">No, stay grumpy 😤</button>
       </div>
     </section>
 
-    <!-- PAGE 6: Her Wish For Today -->
+    <!-- PAGE 6: Hugs Slider & Today's Wish -->
     <section class="pg" id="p6">
-      <h1>Your Wish Is My Command ✨</h1>
-      <p class="sub">What can I do today to make your day extra special?</p>
-      <div class="opts" id="q6">
+      <h1>Your Reward Today 🎁</h1>
+      <div class="box">
+        <div style="font-size:13.5px;color:#8c4a63">Slide how many tight hugs I owe you:</div>
+        <input type="range" min="10" max="1000" step="10" value="500" oninput="hugMeter(this.value)">
+        <div id="hugTxt" style="font-weight:bold;color:#c93b6b;font-size:15.5px">500 Tight Hugs 🤗</div>
+      </div>
+      <p class="sub" style="margin-bottom:6px">And what else do you want today?</p>
+      <div class="opts" id="q6" style="margin-top:6px">
         <div class="opt" onclick="ans(6,this,'Call me & talk sweetly 📞❤️')">Call me & talk sweetly 📞❤️</div>
-        <div class="opt" onclick="ans(6,this,'Bring me my favorite treat 🍫🍦')">Bring me my favorite treat 🍫🍦</div>
-        <div class="opt" onclick="ans(6,this,'Plan a cute date with me 🛵🌅')">Plan a cute date with me 🛵🌅</div>
+        <div class="opt" onclick="ans(6,this,'Bring my favorite treat 🍫🍦')">Bring my favorite treat 🍫🍦</div>
+        <div class="opt" onclick="ans(6,this,'Cute date / ride together 🛵🌅')">Cute date / ride together 🛵🌅</div>
       </div>
       <input type="text" id="customWish" placeholder="Or type anything else you want here... ✍️">
-      <button class="btn" onclick="next(7)">See Final Surprise 🎁</button>
+      <button class="btn" onclick="next(7)">Finish & See Summary 💌</button>
     </section>
 
-    <!-- PAGE 7: Love Note & Send All Answers -->
+    <!-- PAGE 7: Final Love Note & Send Answers -->
     <section class="pg" id="p7">
-      <h1>I Love You So Much ❤️</h1>
-      <p class="sub">Thank you for playing my little morning game. Here are all your answers—tap below to send them straight to me so I can spoil you today!</p>
+      <h1>Have the Best Day, Baby ❤️</h1>
+      <p class="sub">I love you endlessly. Tap the green button below to send all your answers straight to my WhatsApp!</p>
       <div class="summary" id="recap"></div>
       <button class="btn btn-wa" onclick="sendAll()">Send All My Answers 💬❤️</button>
-      <button class="btn" onclick="hearts()">More Love 💖</button>
+      <button class="btn" onclick="hearts()">More Hearts 💖</button>
     </section>
   </main>
 
@@ -128,7 +151,16 @@
 // REPLACE WITH YOUR 10-DIGIT NUMBER AFTER 91 (Example: "919876543210")
 const MY_NUMBER = "91XXXXXXXXXX";
 
-const a = {1:"Smiling a little bit now 🙂", 2:"Both of us equally forever ❤️", 3:"Talking for hours 🗣️", 4:"500 Tight Hugs 🤗", 5:"Yes, fresh start! 💗", 6:"Call me & talk sweetly 📞❤️"};
+const gmText = "Good morning, my love. ☀️\n\nI hated knowing you went to sleep upset last night. You mean the world to me, and waking up knowing I get to love you is my favorite part of every day.\n\nTake a deep breath, smile for me, and tap below—I have a little morning surprise waiting for you. ❤️";
+let gi = 0;
+(function typeGM(){
+  if(gi < gmText.length){
+    document.getElementById("gmTyped").textContent += gmText.charAt(gi++);
+    setTimeout(typeGM, 24);
+  }
+})();
+
+const a = {3:"Smiling already 🙂", 4:"Talking endlessly 🗣️", 5:"Yes, fresh start! 💗", 6:"Call me & talk sweetly 📞❤️", hugs:"500 Tight Hugs 🤗"};
 const dotsEl = document.getElementById("dots");
 for(let i=1;i<=7;i++){
   const d=document.createElement("span");
@@ -144,13 +176,12 @@ function ans(q, el, val){
 }
 
 function hugMeter(v){
-  a[4]=v+" Tight Hugs 🤗";
-  document.getElementById("hugTxt").textContent=a[4];
+  a.hugs=v+" Tight Hugs 🤗";
+  document.getElementById("hugTxt").textContent=a.hugs;
 }
 
-// Runaway button on Page 5
 const noBtn=document.getElementById("noBtn"), yesBtn=document.getElementById("yesBtn");
-const dodges=["Not allowed! 😜","Try the pink one! 💗","Too slow! 🐼","Nope, morning truce! ☀️","Nice try! 😘"];
+const dodges=["Not allowed! 😜","Tap the pink one! 💗","Too slow! 🐼","Morning truce! ☀️","Nice try! 😘"];
 let dc=0, sc=1;
 function run(){
   noBtn.style.transform=`translate(${Math.random()*130-65}px,${Math.random()*70-35}px)`;
@@ -173,35 +204,33 @@ function next(n){
   document.querySelectorAll(".dot").forEach(d=>d.classList.remove("on"));
   document.getElementById("p"+n).classList.add("on");
   for(let i=1;i<=n;i++)document.getElementById("d"+i).classList.add("on");
+  if(n===2 || n===7) hearts();
   if(n===7) buildSummary();
 }
 
 function buildSummary(){
-  hearts();
   const custom=document.getElementById("customWish").value.trim();
   if(custom) a[6]=custom;
   document.getElementById("recap").innerHTML=
-    `<b>☀️ Mood:</b> ${a[1]}<br>`+
-    `<b>🐼 Who loves more:</b> ${a[2]}<br>`+
-    `<b>💭 Favorite thing:</b> ${a[3]}<br>`+
-    `<b>🤗 Hugs owed:</b> ${a[4]}<br>`+
-    `<b>⚖️ Truce:</b> ${a[5]}<br>`+
-    `<b>✨ Today's wish:</b> ${a[6]}`;
+    `<b>☀️ Morning Mood:</b> ${a[3]}<br>`+
+    `<b>💭 Favorite Thing:</b> ${a[4]}<br>`+
+    `<b>⚖️ Fresh Start:</b> ${a[5]}<br>`+
+    `<b>🤗 Hugs Owed:</b> ${a.hugs}<br>`+
+    `<b>✨ Today's Wish:</b> ${a[6]}`;
 }
 
 function sendAll(){
-  const msg=`Good Morning! ☀️ Here are my answers from your link:\n\n`+
-    `1️⃣ Morning Mood: ${a[1]}\n`+
-    `2️⃣ Who loves more: ${a[2]}\n`+
-    `3️⃣ Favorite thing about us: ${a[3]}\n`+
-    `4️⃣ Hugs you owe me: ${a[4]}\n`+
-    `5️⃣ Fresh start today: ${a[5]}\n`+
-    `6️⃣ My wish today: ${a[6]} ❤️`;
+  const msg=`Good Morning! ☀️ Here are my answers:\n\n`+
+    `1️⃣ Morning Mood: ${a[3]}\n`+
+    `2️⃣ Favorite thing about us: ${a[4]}\n`+
+    `3️⃣ Fresh start today: ${a[5]}\n`+
+    `4️⃣ Hugs you owe me: ${a.hugs}\n`+
+    `5️⃣ My wish today: ${a[6]} ❤️`;
   window.open("https://wa.me/"+MY_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
 }
 
 function hearts(){
-  for(let j=0;j<24;j++){
+  for(let j=0;j<22;j++){
     const h=document.createElement("span");
     h.textContent=["☀️","❤️","💗","🐼","🥰","🌸"][j%6];
     Object.assign(h.style,{position:"fixed",left:Math.random()*100+"vw",bottom:"-20px",fontSize:(Math.random()*18+18)+"px",pointerEvents:"none",zIndex:99,transition:"2.5s ease-out"});
@@ -214,4 +243,4 @@ function hearts(){
 </body>
 </html>
 
-  
+
