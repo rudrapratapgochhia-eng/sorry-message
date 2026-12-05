@@ -1,269 +1,166 @@
+
+
+    
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Good Morning My Love ☀️</title>
+<title>For My Sunuu ❤️</title>
+
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;font-family:Georgia,serif;color:#5c243a;background:linear-gradient(135deg,#fff5e6,#ffe3ec,#ffd6e5);overflow-x:hidden}
-  .fl{position:fixed;bottom:-40px;font-size:22px;opacity:.55;animation:rise 8s linear infinite;pointer-events:none}
-  .fl:nth-child(1){left:8%}
-  .fl:nth-child(2){left:28%;animation-delay:2s;font-size:16px}
-  .fl:nth-child(3){left:74%;animation-delay:1s;font-size:26px}
-  .fl:nth-child(4){left:90%;animation-delay:4s}
-  @keyframes rise{to{transform:translateY(-115vh) rotate(20deg);opacity:0}}
-  main{position:relative;z-index:1;width:min(100%,490px);padding:22px 18px;text-align:center;background:rgba(255,255,255,.96);border:1.5px solid #f3c1d3;border-radius:26px;box-shadow:0 18px 50px rgba(120,35,65,.15)}
-  .dots{display:flex;justify-content:center;gap:6px;margin-bottom:14px}
-  .dot{width:9px;height:9px;border-radius:50%;background:#f3c1d3;transition:.3s}
-  .dot.on{background:#c93b6b;width:22px;border-radius:99px}
-  .pg{display:none;animation:pop .35s ease}
-  .pg.on{display:block}
-  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  h1{font-size:clamp(21px,6vw,27px);margin:0 0 8px}
-  .sub{font-size:14.5px;color:#8c4a63;margin-bottom:12px;line-height:1.5}
-  .gm-letter{background:#fff8fa;border:1.5px solid #f3c1d3;border-radius:18px;padding:15px;font-size:15px;line-height:1.65;min-height:135px;white-space:pre-wrap;margin:10px 0 14px}
-  .polaroid{background:#fff;padding:8px 8px 12px;border:1px solid #f3c1d3;border-radius:14px;box-shadow:0 8px 20px rgba(103,43,66,.12);margin:8px auto 12px;max-width:240px;transform:rotate(-1.5deg)}
-  .polaroid img{width:100%;height:190px;object-fit:cover;border-radius:9px;display:block}
-  .polaroid span{display:block;margin-top:7px;font-family:cursive,sans-serif;font-size:12.5px;color:#c93b6b;font-weight:bold}
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 14px}
-  .gallery img{width:100%;height:88px;object-fit:cover;border-radius:10px;border:1.5px solid #f3c1d3}
-  .panda-box{width:185px;height:170px;margin:0 auto 6px}
-  .panda-body{animation:sway 2.2s ease-in-out infinite;transform-origin:110px 180px}
-  @keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
-  .bubble{display:inline-block;background:#fff0f5;border:1.5px solid #f3c1d3;border-radius:18px;padding:8px 14px;font-size:13.5px;font-weight:bold;color:#c93b6b;margin-bottom:12px}
-  .opts{display:grid;gap:9px;margin:12px 0}
-  .opt{background:#fff6f9;border:2px solid #f3c1d3;border-radius:15px;padding:11px 14px;font-size:14px;font-weight:bold;color:#5c243a;cursor:pointer;transition:.2s}
-  .opt.picked{background:#ffd9e6;border-color:#c93b6b;transform:scale(1.02)}
-  .btn{padding:12px 24px;border:0;border-radius:999px;font-size:15px;font-weight:bold;cursor:pointer;background:#c93b6b;color:#fff;box-shadow:0 6px 16px rgba(201,59,107,.25);margin-top:8px}
-  .btn-wa{background:#25D366;box-shadow:0 6px 16px rgba(37,211,102,.3)}
-  .btn-no{background:#f3d5e0;color:#5c243a;position:relative;box-shadow:none}
-  .box{background:#fff6f9;border:1.5px solid #f3c1d3;border-radius:16px;padding:13px;margin:10px 0}
-  input[type=range]{width:100%;accent-color:#c93b6b;margin:8px 0}
-  input[type=text]{width:100%;padding:11px 14px;border:1.5px solid #f3c1d3;border-radius:14px;font-family:inherit;font-size:14px;color:#5c243a;margin-top:8px;outline:none}
-  .summary{text-align:left;background:#fff6f9;border:1.5px dashed #c93b6b;border-radius:14px;padding:11px;font-size:13px;line-height:1.55;margin:10px 0}
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ font-family:Georgia,serif;color:white;text-align:center;
+ background:linear-gradient(145deg,#07152f,#25205b,#632c78,#151b46);
+ background-size:300% 300%;animation:sky 12s ease infinite;
+}
+@keyframes sky{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.stars{
+ position:fixed;inset:0;pointer-events:none;
+ background-image:radial-gradient(white 1px,transparent 1px),radial-gradient(#f8c9ff 1px,transparent 1px);
+ background-size:65px 65px,100px 100px;
+ background-position:0 0,30px 40px;
+ animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+.moon{position:fixed;top:30px;right:25px;font-size:45px;filter:drop-shadow(0 0 20px #fff2b8)}
+.container{position:relative;z-index:2;width:min(92%,440px);margin:auto;padding:65px 0 40px}
+h1{color:#ffd6ed;font-size:30px;text-shadow:0 0 15px #ff8acb}
+.subtitle{color:#f7dff2}
+.panda{font-size:100px;margin:25px 0 5px;animation:panda 2.5s ease-in-out infinite;filter:drop-shadow(0 0 15px #ffb5e3)}
+@keyframes panda{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
+.rose{font-size:35px;animation:glow 1.5s infinite alternate}
+@keyframes glow{from{filter:drop-shadow(0 0 3px pink)}to{filter:drop-shadow(0 0 18px #ff69b4)}}
+button{
+ border:1px solid #ffd3ed;padding:14px 23px;border-radius:30px;
+ background:linear-gradient(90deg,#ff73b9,#b65be8);
+ color:white;font-size:16px;font-weight:bold;cursor:pointer;
+ box-shadow:0 0 20px #ff70c5;margin:12px;transition:.3s
+}
+button:active{transform:scale(.94)}
+.envelope{font-size:65px;margin:15px;animation:glow 1.5s infinite alternate}
+.letter{
+ display:none;opacity:0;transform:perspective(800px) rotateX(-90deg);
+ transform-origin:top;background:rgba(255,245,252,.97);
+ color:#56304f;padding:25px 20px;border-radius:18px;
+ text-align:left;line-height:1.75;box-shadow:0 0 30px #ffb4e8;margin-top:20px
+}
+.letter.open{display:block;animation:unfold 1.2s ease forwards}
+@keyframes unfold{to{opacity:1;transform:perspective(800px) rotateX(0)}}
+.letter h2{color:#d44791;text-align:center}
+.signature{text-align:center;font-weight:bold;color:#c43d89;font-size:18px}
+#kissMessage{display:none;color:#ffe0f4;font-size:20px;margin:15px;animation:appear .7s ease}
+@keyframes appear{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.float{position:fixed;bottom:-30px;z-index:5;pointer-events:none;animation:floatUp 5s linear forwards}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.footer{margin-top:35px;color:#f5cce8;font-size:13px}
 </style>
 </head>
+
 <body>
-  <span class="fl">☀️</span><span class="fl">💗</span>
-  <span class="fl">🌸</span><span class="fl">❤️</span>
-  <main>
-    <div class="dots" id="dots"></div>
+<div class="stars"></div>
+<div class="moon">🌙</div>
 
-    <!-- PAGE 1: Good Morning Message + Favorite Selfie -->
-    <section class="pg on" id="p1">
-      <h1>Good Morning, My Love ☀️</h1>
-      <div class="polaroid">
-        <img src="IMG-20261104-WA0048.jpg" alt="Us">
-        <span>My favorite smile to wake up to ❤️</span>
-      </div>
-      <div class="gm-letter" id="gmTyped"></div>
-      <button class="btn" onclick="next(2)">Continue ➡️</button>
-    </section>
+<main class="container">
+ <h1>Good Morning, Sunuu ❤️</h1>
+ <p class="subtitle">A little surprise made with lots of love...</p>
 
-    <!-- PAGE 2: Cute Panda Good Morning Message -->
-    <section class="pg" id="p2">
-      <h1>Special Morning Delivery! 🐾</h1>
-      <div class="panda-box">
-        <svg viewBox="0 0 220 205" width="100%" height="100%">
-          <g class="panda-body">
-            <circle cx="62" cy="52" r="22" fill="#2d2629"/><circle cx="158" cy="52" r="22" fill="#2d2629"/>
-            <ellipse cx="110" cy="155" rx="48" ry="38" fill="#fff" stroke="#2d2629" stroke-width="4"/>
-            <path d="M68 140Q110 158 152 140" fill="none" stroke="#2d2629" stroke-width="14" stroke-linecap="round"/>
-            <ellipse cx="110" cy="92" rx="62" ry="52" fill="#fff" stroke="#2d2629" stroke-width="4"/>
-            <ellipse cx="83" cy="92" rx="18" ry="22" transform="rotate(-18 83 92)" fill="#2d2629"/>
-            <ellipse cx="137" cy="92" rx="18" ry="22" transform="rotate(18 137 92)" fill="#2d2629"/>
-            <circle cx="85" cy="90" r="8" fill="#fff"/><circle cx="87" cy="88" r="4" fill="#2d2629"/>
-            <circle cx="135" cy="90" r="8" fill="#fff"/><circle cx="133" cy="88" r="4" fill="#2d2629"/>
-            <ellipse cx="67" cy="110" rx="10" ry="6" fill="#ff9eb5" opacity=".8"/>
-            <ellipse cx="153" cy="110" rx="10" ry="6" fill="#ff9eb5" opacity=".8"/>
-            <ellipse cx="110" cy="107" rx="8" ry="5.5" fill="#2d2629"/>
-            <path d="M98 116Q110 128 122 116" fill="none" stroke="#2d2629" stroke-width="3.5" stroke-linecap="round"/>
-            <rect x="56" y="148" width="108" height="38" rx="10" fill="#fff5e6" stroke="#c93b6b" stroke-width="3"/>
-            <text x="110" y="172" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="12.5" fill="#c93b6b">MORNING CUTIE ☀️</text>
-            <circle cx="56" cy="167" r="12" fill="#2d2629"/><circle cx="164" cy="167" r="12" fill="#2d2629"/>
-          </g>
-        </svg>
-      </div>
-      <div class="bubble">"Good morning sleepyhead! My human sent me to make sure you smile right now! 🐼💗"</div>
-      <p class="sub">Now that you're awake, answer a few tiny fun questions about us!</p>
-      <button class="btn" onclick="next(3)">Start Questions ✨</button>
-    </section>
+ <div class="panda">🐼</div>
+ <div class="rose">🌹</div>
 
-    <!-- PAGE 3: Question 1 + Roses Photo -->
-    <section class="pg" id="p3">
-      <h1>Little Question #1 🌹</h1>
-      <div class="polaroid" style="transform:rotate(1.5deg)">
-        <img src="IMG-20261104-WA0025.jpg" alt="Roses">
-        <span>Us & red roses 🌹❤️</span>
-      </div>
-      <p class="sub">How is your mood this morning?</p>
-      <div class="opts" id="q3">
-        <div class="opt" onclick="ans(3,this,'Smiling already because of this 🙂')">Smiling already because of this 🙂</div>
-        <div class="opt" onclick="ans(3,this,'Still a tiny bit sleepy 😴')">Still a tiny bit sleepy 😴</div>
-        <div class="opt" onclick="ans(3,this,'Missing you a lot right now 🥰')">Missing you a lot right now 🥰</div>
-      </div>
-      <button class="btn" onclick="next(4)">Next Question ➡️</button>
-    </section>
+ <p>Someone has a special message for you! 💌</p>
+ <div class="envelope">💌</div>
 
-    <!-- PAGE 4: Question 2 + Beach Waves Photo -->
-    <section class="pg" id="p4">
-      <h1>Little Question #2 🌊</h1>
-      <div class="polaroid">
-        <img src="IMG_20261102_192054.jpg" alt="Beach waves">
-        <span>Walking beside you anywhere 🌊👣</span>
-      </div>
-      <p class="sub">What is your favorite memory or thing we do together?</p>
-      <div class="opts" id="q4">
-        <div class="opt" onclick="ans(4,this,'Our beach walks & waves 🌊👣')">Our beach walks & waves 🌊👣</div>
-        <div class="opt" onclick="ans(4,this,'Talking endlessly about everything 🗣️')">Talking endlessly about everything 🗣️</div>
-        <div class="opt" onclick="ans(4,this,'Teasing & annoying each other 😜')">Teasing & annoying each other 😜</div>
-        <div class="opt" onclick="ans(4,this,'Just being close & peaceful 🤗')">Just being close & peaceful 🤗</div>
-      </div>
-      <button class="btn" onclick="next(5)">Next ➡️</button>
-    </section>
+ <button onclick="openLetter()">Open Your Love Letter 💗</button>
 
-    <!-- PAGE 5: Fun Runaway Truce Game + Shoulder Lean Photo -->
-    <section class="pg" id="p5">
-      <h1>Important Morning Truce ⚖️</h1>
-      <div class="polaroid" style="transform:rotate(1.5deg)">
-        <img src="IMG-20261104-WA0049.jpg" alt="Close">
-        <span>My safest place is right next to you 🥰</span>
-      </div>
-      <p class="sub">Are we officially leaving last night's bad mood behind and starting fresh today?</p>
-      <div style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;min-height:65px;margin:10px 0">
-        <button class="btn" id="yesBtn" onclick="truce()">Yes, fresh start! 💗</button>
-        <button class="btn btn-no" id="noBtn">No, stay grumpy 😤</button>
-      </div>
-    </section>
+ <section class="letter" id="letter">
+  <h2>My sweetest Sunuu, 🐼🌷</h2>
 
-    <!-- PAGE 6: Hugs Slider & Today's Wish -->
-    <section class="pg" id="p6">
-      <h1>Your Reward Today 🎁</h1>
-      <div class="box">
-        <div style="font-size:13.5px;color:#8c4a63">Slide how many tight hugs I owe you:</div>
-        <input type="range" min="10" max="1000" step="10" value="500" oninput="hugMeter(this.value)">
-        <div id="hugTxt" style="font-weight:bold;color:#c93b6b;font-size:15.5px">500 Tight Hugs 🤗</div>
-      </div>
-      <p class="sub" style="margin-bottom:6px">And what else do you want today?</p>
-      <div class="opts" id="q6" style="margin-top:6px">
-        <div class="opt" onclick="ans(6,this,'Call me & talk sweetly 📞❤️')">Call me & talk sweetly 📞❤️</div>
-        <div class="opt" onclick="ans(6,this,'Bring my favorite treat 🍫🍦')">Bring my favorite treat 🍫🍦</div>
-        <div class="opt" onclick="ans(6,this,'Another cute outing together 🛵🌅')">Another cute outing together 🛵🌅</div>
-      </div>
-      <input type="text" id="customWish" placeholder="Or type anything else you want here... ✍️">
-      <button class="btn" onclick="next(7)">Finish & See Our Memories 💌</button>
-    </section>
+  <p>Good morning, my pretty girl! ❤️</p>
 
-    <!-- PAGE 7: All 6 Photos Collage + Send Answers -->
-    <section class="pg" id="p7">
-      <h1>Have the Best Day, My Love ❤️</h1>
-      <div class="gallery">
-        <img src="IMG-20261104-WA0048.jpg" alt="1">
-        <img src="IMG-20261104-WA0049.jpg" alt="2">
-        <img src="IMG-20261104-WA0031.jpg" alt="3">
-        <img src="IMG-20261104-WA0025.jpg" alt="4">
-        <img src="IMG_20261102_192913.jpg" alt="5">
-        <img src="IMG_20261102_192054.jpg" alt="6">
-      </div>
-      <div class="summary" id="recap"></div>
-      <button class="btn btn-wa" onclick="sendAll()">Send All My Answers 💬❤️</button>
-      <button class="btn" onclick="hearts()">More Love 💖</button>
-    </section>
-  </main>
+  <p>
+   I hope this little surprise brings the biggest smile to your beautiful face.
+   If I could, I'd send you a thousand hugs, a basket full of roses,
+   and your favourite ice cream right now. 🍦💗
+  </p>
+
+  <p>
+   You know what? Your smile is one of my favourite things in this world.
+   I love your cute little expressions, your silly moments, your random talks,
+   and even the way you make ordinary days feel special.
+  </p>
+
+  <p>
+   I don't want you to ever feel that you have to ask me for love or attention.
+   I want to make you feel loved through my little efforts, my words,
+   and most importantly, my actions.
+  </p>
+
+  <p>
+   And remember, madam, you are officially my favourite notification,
+   my cutest reason to blush, and the prettiest reason behind my smile. Hehe! 🥹
+  </p>
+
+  <p>
+   So smile a little today, okay? You deserve beautiful mornings,
+   peaceful days, endless happiness, and all the love your heart can hold. 💕
+  </p>
+
+  <p><b>One last thing…</b></p>
+
+  <p>
+   If this panda could talk, he'd say:
+   <i>"Someone is secretly smiling while making this little surprise
+   just for you."</i> 🐼🌹
+  </p>
+
+  <p class="signature">Lots of love, your silly boy. ❤️</p>
+ </section>
+
+ <button onclick="sendKiss()">Send Panda a Kiss 💋</button>
+
+ <div id="kissMessage">
+  Muaaahhh! 😘💗<br>
+  One thousand kisses for my Sunuu!
+ </div>
+
+ <div class="footer">Made with love, just for you. ✨</div>
+</main>
 
 <script>
-// REPLACE WITH YOUR 10-DIGIT NUMBER AFTER 91 (Example: "919876543210")
-const MY_NUMBER = "91720513489";
-
-const gmText = "Good morning, my love. ☀️\n\nI hated knowing you went to sleep upset last night. You mean the world to me, and waking up knowing I get to love you is my favorite part of every day.\n\nSmile for me and tap below—I made a little surprise with some of my favorite moments of us. ❤️";
-let gi = 0;
-(function typeGM(){
-  if(gi < gmText.length){
-    document.getElementById("gmTyped").textContent += gmText.charAt(gi++);
-    setTimeout(typeGM, 24);
-  }
-})();
-
-const a = {3:"Smiling already 🙂", 4:"Our beach walks & waves 🌊👣", 5:"Yes, fresh start! 💗", 6:"Call me & talk sweetly 📞❤️", hugs:"500 Tight Hugs 🤗"};
-const dotsEl = document.getElementById("dots");
-for(let i=1;i<=7;i++){
-  const d=document.createElement("span");
-  d.className="dot"+(i===1?" on":"");
-  d.id="d"+i;
-  dotsEl.appendChild(d);
+function openLetter(){
+ const letter=document.getElementById("letter");
+ if(!letter.classList.contains("open")){
+  letter.style.display="block";
+  letter.offsetHeight;
+  letter.classList.add("open");
+  createHearts(15);
+ }
 }
 
-function ans(q, el, val){
-  document.querySelectorAll("#q"+q+" .opt").forEach(o=>o.classList.remove("picked"));
-  el.classList.add("picked");
-  a[q]=val;
+function sendKiss(){
+ document.getElementById("kissMessage").style.display="block";
+ createHearts(35);
 }
 
-function hugMeter(v){
-  a.hugs=v+" Tight Hugs 🤗";
-  document.getElementById("hugTxt").textContent=a.hugs;
+function createHearts(amount){
+ const symbols=["💗","💕","💖","🌸","🌹","✨","💋"];
+ for(let i=0;i<amount;i++){
+  const heart=document.createElement("div");
+  heart.className="float";
+  heart.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(18+Math.random()*22)+"px";
+  heart.style.animationDuration=(3+Math.random()*4)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),7000);
+ }
 }
 
-const noBtn=document.getElementById("noBtn"), yesBtn=document.getElementById("yesBtn");
-const dodges=["Not allowed! 😜","Tap the pink one! 💗","Too slow! 🐼","Morning truce! ☀️","Nice try! 😘"];
-let dc=0, sc=1;
-function run(){
-  noBtn.style.transform=`translate(${Math.random()*130-65}px,${Math.random()*70-35}px)`;
-  noBtn.textContent=dodges[dc%dodges.length];
-  sc=Math.min(sc+0.1,1.45);
-  yesBtn.style.transform=`scale(${sc})`;
-  dc++;
-}
-noBtn.addEventListener("mouseover",run);
-noBtn.addEventListener("touchstart",e=>{e.preventDefault();run();});
-
-function truce(){
-  a[5]="Yes, fresh start! 💗";
-  hearts();
-  next(6);
-}
-
-function next(n){
-  document.querySelectorAll(".pg").forEach(p=>p.classList.remove("on"));
-  document.querySelectorAll(".dot").forEach(d=>d.classList.remove("on"));
-  document.getElementById("p"+n).classList.add("on");
-  for(let i=1;i<=n;i++)document.getElementById("d"+i).classList.add("on");
-  if(n===2 || n===7) hearts();
-  if(n===7) buildSummary();
-}
-
-function buildSummary(){
-  const custom=document.getElementById("customWish").value.trim();
-  if(custom) a[6]=custom;
-  document.getElementById("recap").innerHTML=
-    `<b>☀️ Morning Mood:</b> ${a[3]}<br>`+
-    `<b>💭 Favorite Memory:</b> ${a[4]}<br>`+
-    `<b>⚖️ Fresh Start:</b> ${a[5]}<br>`+
-    `<b>🤗 Hugs Owed:</b> ${a.hugs}<br>`+
-    `<b>✨ Today's Wish:</b> ${a[6]}`;
-}
-
-function sendAll(){
-  const msg=`Good Morning! ☀️ Here are my answers:\n\n`+
-    `1️⃣ Morning Mood: ${a[3]}\n`+
-    `2️⃣ Favorite thing about us: ${a[4]}\n`+
-    `3️⃣ Fresh start today: ${a[5]}\n`+
-    `4️⃣ Hugs you owe me: ${a.hugs}\n`+
-    `5️⃣ My wish today: ${a[6]} ❤️`;
-  window.open("https://wa.me/"+MY_NUMBER+"?text="+encodeURIComponent(msg),"_blank");
-}
-
-function hearts(){
-  for(let j=0;j<22;j++){
-    const h=document.createElement("span");
-    h.textContent=["☀️","❤️","💗","🐼","🥰","🌸"][j%6];
-    Object.assign(h.style,{position:"fixed",left:Math.random()*100+"vw",bottom:"-20px",fontSize:(Math.random()*18+18)+"px",pointerEvents:"none",zIndex:99,transition:"2.5s ease-out"});
-    document.body.appendChild(h);
-    requestAnimationFrame(()=>{h.style.transform=`translateY(-${Math.random()*80+40}vh)`;h.style.opacity="0";});
-    setTimeout(()=>h.remove(),2600);
-  }
-}
+// Gentle floating hearts in the background
+setInterval(()=>createHearts(1),1800);
 </script>
 </body>
 </html>
